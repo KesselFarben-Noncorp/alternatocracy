@@ -397,17 +397,18 @@ header h2::before {
    BOTTOM PANEL (from first CSS structure)
    ===================================================================== */
 #bottom_panel {
+  --news-panel-height: 300px;   
   background-color: var(--content-bg-color);
   color: var(--text-color);
   font-size: 1em;
-  padding: 1em 1.5em 1.5em 1.5em;
+  padding: 0;                   
   box-shadow: 2px 2px 12px rgba(0,0,0,0.2);
-  height: 120px;
-  min-height: 120px;
-  max-height: 120px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  height: var(--news-panel-height);
+  min-height: var(--news-panel-height);
+  max-height: var(--news-panel-height);
+  overflow: hidden;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -415,16 +416,23 @@ header h2::before {
   margin-bottom: 25px;
 }
 
-#bottom_panel::-webkit-scrollbar       { width: 5px; }
-#bottom_panel::-webkit-scrollbar-track { background: var(--tab-bg-color); }
-#bottom_panel::-webkit-scrollbar-thumb { background: var(--border-color); }
-
-/* Keep the news tabs visible while the panel content scrolls */
 #bottom_panel #news_tab_container {
-  position: sticky;
-  top: 0;
-  z-index: 1;
+  flex: 0 0 auto;
+  margin-bottom: 0;
 }
+
+#bottom_panel_content {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.8em 1.5em 1em 1.5em;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+#bottom_panel_content::-webkit-scrollbar       { width: 5px; }
+#bottom_panel_content::-webkit-scrollbar-track { background: var(--tab-bg-color); }
+#bottom_panel_content::-webkit-scrollbar-thumb { background: var(--border-color); }
 
 #bottom_panel h1,
 #bottom_panel h2 {
@@ -477,9 +485,6 @@ footer a {
 
 #news_tab_container {
   margin-bottom: 0.6em;
-}
-
-#bottom_panel_content {
 }
 
 .tab_button {
@@ -1284,7 +1289,8 @@ body.dark-mode tr.row-neutral   { background-color: rgba(120, 120, 120, 0.10); }
     margin: 0.4em;
   }
 
-  #bottom_panel { padding: 1em; margin-top: 0px; margin-bottom: 15px; }
+  #bottom_panel { margin-top: 0px; margin-bottom: 15px; }
+  #bottom_panel_content { padding: 0.8em 1em 1em 1em; }
 
   ul.decks, ul.hand, ul.pinned-cards {
     grid-template-columns: repeat(2, 1fr);
