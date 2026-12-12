@@ -402,12 +402,28 @@ header h2::before {
   font-size: 1em;
   padding: 1em 1.5em 1.5em 1.5em;
   box-shadow: 2px 2px 12px rgba(0,0,0,0.2);
+  height: 120px;
   min-height: 120px;
+  max-height: 120px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   margin-top: 0px;
   margin-bottom: 25px;
+}
+
+#bottom_panel::-webkit-scrollbar       { width: 5px; }
+#bottom_panel::-webkit-scrollbar-track { background: var(--tab-bg-color); }
+#bottom_panel::-webkit-scrollbar-thumb { background: var(--border-color); }
+
+/* Keep the news tabs visible while the panel content scrolls */
+#bottom_panel #news_tab_container {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 #bottom_panel h1,
