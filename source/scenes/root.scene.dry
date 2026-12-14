@@ -11,7 +11,7 @@ on-arrival: started = 0; {!
 window.SidebarRemoval() 
 !}
 
-= Weimar History: An Alternate Perspective
+= Main Menu
 
 - @start: Start game
 - @mod_info: About
