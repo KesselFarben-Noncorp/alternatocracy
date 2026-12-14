@@ -1,5 +1,5 @@
-title: The Right's Reckoning
-subtitle: The post mortem of the old order.
+title: Lambach's Article
+subtitle: What could such little article even cause?
 tags: event
 view-if: year == 1928 and month == 6 and dnvp_r + dvp_r < 28
 max-visits: 1
