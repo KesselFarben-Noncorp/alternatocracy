@@ -36,6 +36,6 @@ Our press and speakers relentlessly targeted *Der Volksstaat* and Max Heldt's go
 view-if: year >= 1929 and aspd_relation >= 8 and aspd_merged != 1 and not aspd_leader == "Niekisch"
 choose-if: not spd_left
 unavailable-subtitle: The Saxon SPD left refuses to readmit the expelled deputies.
-on-arrival: aspd_merged = 1; workers_prime_spd += 2; new_middle_spd += 2; old_middle_spd += 1; reformist_strength += 4; left_dissent += 5; saxony_timer = 12
+on-arrival: aspd_formed = 0; workers_prime_spd += 2; new_middle_spd += 2; old_middle_spd += 1; reformist_strength += 4; left_dissent += 5; saxony_timer = 12
 
 Exhausted by electoral decline and marginalization within the bourgeois bloc, Wilhelm Buck and the remaining ASPD leadership agreed to dissolve their splinter party and return to the SPD.
