@@ -97,11 +97,14 @@ Q.srpd_ideology = "Social Republicanism";
 Q.wp_ideology = "Middle-Class Interest Politics";
 Q.vrp_ideology = "Revaluation Populism";
 Q.landvolkbewegung_ideology = "Rural Populism";
+Q.aspd_ideology = "National Social Democracy";
+Q.aspd_leader = "Buck";
 
 Q.landvolkbewegung_leader = "Johansen";
 Q.johansen_plan = 0;
 Q.german_peasantry = 1;
 Q.reichslandbund = 1;
+Q.aspd_formed = 1;
 
 Q.bvp_party_leader = "Held";
 Q.bvp_relation = 25;
