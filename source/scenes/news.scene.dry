@@ -36,6 +36,8 @@ new-page: true
 
 [? if year == 1928 and month == 7 and not westarp_remains: Bowing to relentless pressure from the Pan-Germans and Hugenberg's media empire, Kuno von Westarp has resigned as party chairman, leaving the DNVP without a clear leader until the October party congress. His departure leaves the infamous Walther Lambach exposed to the wrath of the conservative "Potsdam 2" regional association, which is now moving to expel him from the party. ?]
 
+[? if year == 1928 and month == 7 and weeks >= 2 and not westarp_remains: Left exposed by Count Westarp's resignation, Walther Lambach has been formally expelled from the DNVP by the conservative "Potsdam 2" regional association. ?]
+
 [? if year == 1928 and month == 9 and Landvolkbewegung_coup: Landvolkbewegung has officially transitioned to active civil disobedience and in some instances terrorist attacks. ?]
 
 [? if year == 1928 and month == 9 and furstenwalde_message = 1: On the morning of September 2nd, nationalist paramilitary politics was shaken by a dramatic development within Der Stahlhelm, the nationalist veterans' organization. In Brandenburg, the state chairman of the paramilitary, Elhard von Morozowicz, issued the following declaration on Sunday: <br> <q>"We hate with all our hearts the current state structure, its form and content, its development and its essence... Fight the system that governs the state today."</q> <br> This move allowed radicals within Der Stahlhelm to finally overwhelm the moderates and force their resignation across Germany, leaving no opposition to this new direction. Needless to say, the Republic has just gained a dangerous new enemy. ?]
