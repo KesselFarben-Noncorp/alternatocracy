@@ -1,25 +1,39 @@
 title: Lambach's Article
-subtitle: What could such little article even cause?
+subtitle: What could such a little article even cause?
 tags: event
 view-if: year == 1928 and month == 6 and dnvp_r + dvp_r < 28
 max-visits: 1
 priority: -1
 new-page: true
 
-= Walther Lambach's affair.
+= Walther Lambach's Affair
 
 <figure class="face-figure"><img class="face-img" src="img/portraits/lambach.jpg" alt="Lambach's Article"></figure>
 
-Following catastrophic results for the DNVP, Westarp's current strategy and, therefore, his authority were shattered. [? if landvolkbewegung: Natural allies of Westarp, agricultural leagues united under the National Rural League umbrella, have been considerably weakened by the recent events. On the other hand, Hugenberg's allies in the "Pan German League" managed to push forward a couple of radical and volkisch candidates, including Paul Bang of East Saxony. ?] [? if dnvp_in_government: Despite the continuation of the coalition under Marx, the DNVP's trust in their coalition partners has been shattered, urging DNVP leadership to act in consideration of the growth of special interest parties. ?] [? if not dnvp_in_government: Being pushed out of the government, the DNVP's status quo has finally been obliterated, paving the way for new directions, with a majority within the DNVP predicting that Westarp will not remain for long. ?]
+Following catastrophic election results for the DNVP, Kuno von Westarp's current strategy—and with it, his authority—lay in ruins. [? if landvolkbewegung: Natural allies of Westarp, the agricultural leagues united under the National Rural League umbrella, have been considerably weakened by recent events. Meanwhile, Hugenberg's allies in the Pan-German League managed to push forward several radical and völkisch candidates, including Paul Bang of East Saxony. ?] [? if dnvp_in_government: Despite the continuation of the coalition under Marx, the DNVP's trust in its coalition partners has been shattered, forcing the party leadership to reckon with the rise of single-issue special interest parties. ?] [? if not dnvp_in_government: Pushed out of government, the DNVP's old status quo has finally collapsed, paving the way for new political directions—with a majority inside the party predicting that Westarp will not last much longer. ?]
 
-Realizing how precarious the situation was, Walther Lambach, well-known chairman of the Reich Committee for Sales Clerks and Private Employees, spokesman of the DHV, and leading member of the Christian Social wing, pushed for more activity within the party to counter the Pan Germans and secure Westarp's survival, since there was no realistic alternative candidate. On 14 June 1928, Walther Lambach published a new piece in Politische Wochenschrift called "Monarchismus". Its main themes runs as follows: Monarchism has lost its momentum since the German Empire's collapse, now appearing to younger generations and anti-Marxist white-collar workers as an elitist relic of Junker landowners, heavy industry, and a discredited royal family. Continuing to embrace this outdated ideology alongside the reckless, parasitic influence of Alfred Hugenberg and the Pan-German League threatens to destroy the DNVP's future as a true catch-all party. To represent the broader populace—from workers and salaried employees to industrialists and farmers—the party must resist narrow reactionary lobbies that neglect ordinary working people. As the 14.5 million votes in the 1926 princely expropriation referendum proved, millions of disillusioned, traditionally conservative Germans have already turned away from the former dynasties. Ultimately, the DNVP must welcome republicans into its ranks and accept the Weimar Republic as an enduring reality, or else fade into permanent irrelevance.
+Realizing how precarious the situation was, Walther Lambach—well-known chairman of the Reich Committee for Sales Clerks and Private Employees, spokesman for the DHV, and a leading figure in the Christian-Social wing—pushed for decisive action to counter the Pan-Germans and shore up Westarp's leadership, as there was no realistic moderate alternative. 
 
-[(Disclaimer, this is not original material but rather is heavy mix of Lambach's thoughts and all kinds of sources)]
+On June 14, 1928, Lambach published a short piece in the *Politische Wochenschrift* titled "Monarchismus." Its main themes ran as follows:
 
-- @scene_2: The press's reaction:
+Monarchism has lost its momentum since the German Empire's collapse, now appearing to younger generations and anti-Marxist white-collar workers as an elitist relic of Junker landowners, heavy industry, and a discredited royal family. Continuing to cling to this outdated ideology alongside the reckless, parasitic influence of Alfred Hugenberg and the Pan-German League threatens to destroy the DNVP's future as a true catch-all party. 
+
+To represent the broader populace—from workers and salaried employees to industrialists and farmers—the party must resist narrow reactionary lobbies that neglect ordinary working people. As the 14.5 million votes in the 1926 princely expropriation referendum proved, millions of disillusioned, traditionally conservative Germans have already turned away from the former dynasties. Ultimately, the DNVP must welcome republicans into its ranks and accept the Weimar Republic as an enduring reality, or else fade into permanent irrelevance.
+
+*(Disclaimer: This summary is not verbatim original material, but rather a synthesis of Lambach's arguments and historical commentary.)*
+
+- @scene_2: The press's reaction...
 
 @scene_2
 
-The press reactions to Lambach’s article, which the Handels-Wacht published in excerpts across two consecutive issues, reflected the sharp divide within the right-wing camp. While the monarchist Friedrich Everling attacked Lambach, the Reichslandbund’s press organ, the Deutsche Tageszeitung, argued that Lambach’s piece did not threaten the party’s coherence or stability despite its revisionist stance—and paramilitary organizations such as the Young German Order (Jungdeutscher Orden) and the Stahlhelm sided with him. However, the fiercest reaction came from the Hamburg regional branch and the Bismarckjugend’s leader, Hermann Otto Sieveking, who rejected the claim that German youth had abandoned monarchism and declared that if Lambach was no longer a monarchist, he was no longer a part of the DNVP and should be expelled. Pan-German radicals and Alfred Hugenberg soon seized upon the article to launch a broader offensive against Lambach, accusing him and the Christian-social trade union wing of betraying the party and turning their backs on the Kaiser and the monarchy. Hugenberg’s media empire began attacking Lambach’s reputation and demanding his expulsion, while simultaneously portraying Kuno von Westarp as the weak, indecisive leader of a faltering party. On July 7, despite the parliamentary group having disapproved of Lambach’s article five days earlier, the party executive refused to initiate expulsion proceedings. However, Westarp was forced to resign as party chairman under mounting pressure on July 8–9, leaving Lambach in a precarious position: the decision now rested with the "Potsdam 2" regional association, which was dominated at the time by old-guard Prussian conservatives who were deeply displeased with Lambach’s conduct.
+The press reactions to Lambach’s article, which the *Handels-Wacht* published in excerpts across two consecutive issues, reflected the sharp divide within the right-wing camp. While the monarchist Friedrich Everling attacked Lambach, the *Reichslandbund*’s press organ, the *Deutsche Tageszeitung*, argued that Lambach’s piece did not threaten the party’s coherence or stability despite its revisionist stance—and paramilitary organizations such as the Young German Order (*Jungdeutscher Orden*) and the *Stahlhelm* sided with him.
 
-All is left for Lambach is to organize Christian Socials, rely on chairman Westarp and **pray**.
+However, the fiercest reaction came from the Hamburg regional branch and the *Bismarckjugend*’s leader, Hermann Otto Sieveking. He rejected the claim that German youth had abandoned monarchism, declaring that if Lambach was no longer a monarchist, he was no longer a part of the DNVP and should be expelled.
+
+<figure class="face-figure"><img class="face-img" src="img/portraits/hugenberg.jpg" alt="Hugenberg's Assault"></figure>
+
+Pan-German radicals and Alfred Hugenberg soon seized upon the article to launch a broader offensive against Lambach, accusing him and the Christian-Social trade union wing of betraying the party and turning their backs on the Kaiser and the monarchy. Hugenberg’s media empire began attacking Lambach’s reputation and demanding his expulsion, while simultaneously portraying Westarp as the weak, indecisive leader of a faltering party.
+
+On July 7, despite the parliamentary group having disapproved of Lambach’s article five days earlier, the party executive refused to initiate expulsion proceedings. Yet under mounting pressure during the July 8–9 party meetings, Westarp was forced to resign as party chairman. His departure left Lambach in a precarious position: the decision now rested with the "Potsdam 2" regional association, which was dominated at the time by old-guard Prussian conservatives deeply displeased with Lambach’s conduct.
+
+All that is left for Lambach now is to rally the Christian-Socials, lean on Westarp's remaining influence as parliamentary group leader, and **pray**.
