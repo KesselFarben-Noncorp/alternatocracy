@@ -1010,6 +1010,14 @@ function applyEvents() {
       } 
     }
 
+    if (Q.year == 1928 && Q.month == 7 && !Q.westarp_remains) {
+        if (Q.dnvp_r > 16.5) {
+            Q.westarp_remains = 1;
+        } else {
+            Q.westarp_remains = 0;
+        }
+    };
+
     if (Q.year == 1928 && Q.month >= 9 && Q.Landvolkbewegung_coup >= 1) {
         Q.terror_activated = 1;
     }

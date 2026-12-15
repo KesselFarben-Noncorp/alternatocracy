@@ -2,6 +2,7 @@ title: Lambach's Article
 subtitle: What could such a little article even cause?
 tags: event
 view-if: year == 1928 and month == 6 and dnvp_r + dvp_r < 28
+on-arrival: month_actions += 1
 max-visits: 1
 priority: -1
 new-page: true
@@ -32,8 +33,10 @@ However, the fiercest reaction came from the Hamburg regional branch and the *Bi
 
 <figure class="face-figure" style="max-width: 260px;"><img class="face-img" src="img/portraits/hugenberg.jpg" alt="Hugenberg's Assault"></figure>
 
-Pan-German radicals and Alfred Hugenberg soon seized upon the article to launch a broader offensive against Lambach, accusing him and the Christian-Social trade union wing of betraying the party and turning their backs on the Kaiser and the monarchy. Hugenberg’s media empire began attacking Lambach’s reputation and demanding his expulsion, while simultaneously portraying Westarp as the weak, indecisive leader of a faltering party.
+Pan-German radicals and Alfred Hugenberg soon seized upon the article to launch a broader offensive against Lambach, accusing him and the Christian-Social trade union wing of betraying the party and turning their backs on the Kaiser and the monarchy. Hugenberg’s media empire began attacking Lambach’s reputation and demanding his immediate expulsion, while simultaneously portraying Westarp as the weak, indecisive leader of a faltering party.
 
-On July 7, despite the parliamentary group having disapproved of Lambach’s article five days earlier, the party executive refused to initiate expulsion proceedings. Yet under mounting pressure during the July 8–9 party meetings, Westarp was forced to resign as party chairman. His departure left Lambach in a precarious position: the decision now rested with the "Potsdam 2" regional association, which was dominated at the time by old-guard Prussian conservatives deeply displeased with Lambach’s conduct.
+Within days, the backlash has spilled into the DNVP's leadership bodies, setting the stage for a decisive showdown in early July. While moderate leaders in the party executive are reluctant to fracture the party by expelling a prominent trade unionist, Hugenberg's allies are mobilizing the regional associations to force a purge—and to challenge Westarp's authority as chairman.
 
-All that is left for Lambach now is to rally the Christian-Socials, lean on Westarp's remaining influence as parliamentary group leader, and **pray**.
+With the party tearing itself apart over his words, all that is left for Lambach now is to rally the Christian-Socials, lean on Westarp's protection, and **pray**.
+
+- @root: Lambach's battle begins.
