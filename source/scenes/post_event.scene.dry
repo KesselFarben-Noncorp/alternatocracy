@@ -50,6 +50,7 @@ const IDEO_KEYWORDS = [
     [/authoritarian catholic tent/i,              14],
     [/catholic tent/i,                            12],
     [/middle-class interest/i,                    13],
+    [/mittelstand corporatism/i,                  14],
     [/social corporatism/i,                       15],
     [/corporatism/i,                              15],
     [/technocratic centrism/i,                    10],
@@ -57,6 +58,7 @@ const IDEO_KEYWORDS = [
 
     [/christian conservatism/i,                   14],
     [/bavarian conservatism/i,                    13],
+    [/bavarian regionalism/i,                     13],
     [/protestant social conservatism/i,           13],
     [/moderate conservatism/i,                    14],
     [/liberal agrarianism/i,                      12],
@@ -90,7 +92,6 @@ const IDEO_KEYWORDS = [
     [/black reichswehr militarism/i,              19],
 
     [/left socialism/i,                           3],
-    [/bavarian regionalism/i,                     13],
 ];
 
 function ideoScore(ideologyString) {
