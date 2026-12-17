@@ -7,7 +7,7 @@ priority: -1
 new-page: true
 
 <figure class="face-figure">
-  <img class="face-img" src="img/aspd.png" alt="ASPD" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
+  <img class="face-img" src="img/aspd.png" alt="Party poster" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
 </figure>
 
 The Old Social Democratic Party (ASPD)—a right-wing splinter party of the SPD in Saxony formed in the wake of the Saxon Crisis—now faces a crisis of relevance. Recent polls have proven that its existence was merely reactionary rather than enduring, revealing that the national-revolutionary stance adopted in early 1928 was always a dead end. Its ideology of "national social democracy," blended with National Bolshevik agitation, has proven to be a failure—unable to attract socialists, the bourgeoisie, or the Conservative Revolution.
@@ -76,7 +76,7 @@ on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
 = ASPD faces the leadership change!
 
 <figure class="face-figure">
-  <img class="face-img" src="img/portraits/niekisch.jpg" alt="Ernst Niekisch" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
+  <img class="face-img" src="img/portraits/niekisch.jpg" alt="Portrait" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
 </figure>
 
 @aspd_reformist
