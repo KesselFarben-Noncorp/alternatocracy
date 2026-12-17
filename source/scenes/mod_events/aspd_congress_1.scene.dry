@@ -8,9 +8,9 @@ new-page: true
 
 <figure class="face-figure"><img class="face-img" src="img/aspd.png" alt="" style="width: 260px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;"></figure>
 
-The Old Social Democratic Party (ASPD)—a right-wing splinter party of the SPD in Saxony formed in the wake of the Saxon Crisis—now faces a crisis of relevance. Recent polls have proven that its existence was merely reactionary rather than enduring, revealing that the national-revolutionary stance adopted in early 1928 was always a dead end. Its ideology of "national social democracy," blended with National Bolshevik agitation, has proven to be a failure—unable to attract socialists, the bourgeoisie, or the Conservative Revolution.
+The Old Social Democratic Party (ASPD)—a right-wing splinter party of the SPD in Saxony formed in the wake of the Saxon Crisis—now faces a crisis of relevance. Recent polls have proven that its existence was merely reactionary rather than enduring, revealing that the national-revolutionary stance adopted in early 1928 was always a dead end. Its ideology of "national social democracy," blended with National Bolshevik agitation, has proven to be a failure—unable to attract socialists, the bourgeoisie, or the Conservative Revolution. Worse still, the union functionaries in Saxony's textile industry who initially backed the breakaway faction have abandoned the party in protest, leaving the ASPD alienated from organized labor and expelled from the Reichsbanner.
 
-As a result, on October 12, Wilhelm Buck resolved to finally dissociate the party from patriotic leagues and right-wing elements, stripping all national-revolutionary planks from the party program. This move would force the expulsion—or voluntary resignation—of Ernst Niekisch, August Winnig, Richard Schapke, and Erich Mossakowski. In response, the national-revolutionary faction has rallied alongside left-leaning members of the Conservative Revolution and sympathetic patriotic leagues (including the National Bolsheviks in the Bund Oberland) to resist their total purge. Together, they aim to force Buck to reverse course—and perhaps even demand his resignation, putting Ernst Niekisch forward as the new leader of the ASPD.
+As a result, on October 12, Wilhelm Buck resolved to finally dissociate the party from patriotic leagues and right-wing elements, stripping all national-revolutionary planks from the party program. This move would force the expulsion—or voluntary resignation—of Ernst Niekisch, August Winnig, Richard Schapke, and Eugen Mossakowski. In response, the national-revolutionary faction has rallied alongside left-leaning members of the Conservative Revolution and sympathetic patriotic leagues—culminating in a joint *Führertagung* with representatives from the Stahlhelm, Bund Oberland, Wehrwolf, and Jungdeutscher Orden—to resist their total purge. Together, they aim to force Buck to reverse course—and perhaps even demand his resignation, putting Ernst Niekisch forward as the new leader of the ASPD.
 
 - @result: Wilhelm Buck...
 
@@ -73,9 +73,17 @@ on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
 
 = ASPD faces the leadership change!
 
-<<figure class="face-figure"><img class="face-img" src="img/portraits/niekisch.jpg" alt="" style="width: 260px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;"></figure>
+With the party's moderate base hollowed out—absorbed either by its parent party or more attractive bourgeois rivals—Wilhelm Buck lost the momentum needed to purge the revolutionary nationalists. Under a swift counteroffensive from the newly forged October *Führertagung* front, Buck was easily ousted and replaced by Ernst Niekisch.
+
+Whatever remained of the party's pragmatic, still-republican social democratic wing has now evaporated. In its place, Niekisch has opened the ASPD's doors to the broader nationalist right, calling on them to unite soldiers, workers, and youth under a single banner of "Proletarian Nationalism."
+
+<figure class="face-figure"><img class="face-img" src="img/portraits/niekisch.jpg" alt="" style="width: 260px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;"></figure>
 
 @aspd_reformist
-on-arrival: nationalism -= 3
+on-arrival: nationalism -= 3; pro_republic += 3; workers_other -= 2
+
+It quickly became clear that Niekisch's appeal to the far right was not in the party's best interest. Isolated and alienated by Buck's recent actions, Niekisch and his circle promptly resigned from the ASPD.
+
+Yet even after purging its most radical elements and regaining modest, diminished backing from the Saxon textile unions, the party's prospects remain bleak. For the ASPD, the continued slide into the abyss—and inevitable political irrelevance—is now merely a matter of time.
 
 = National Revolutionary line is dead!
