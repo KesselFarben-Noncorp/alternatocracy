@@ -164,7 +164,7 @@ Q.neorevisionist_dissent = 10;
 Q.unions_independent = 0;
 Q.centrists_resign = 0;
 Q.left_split = 0;
-Q.reformists_resigned = 0;
+Q.reformists_resign = 0;
 
 // have we discovered neorevisionism?
 Q.neorevisionism = 0;
@@ -208,6 +208,7 @@ Q.ddp_relation = 55;
 Q.dvp_relation = 25;
 Q.dnvp_relation = 0;
 Q.nsdap_relation = 0;
+Q.aspd_relation = -3;
 
 Q.kpd_leader = "Thälmann";
 Q.kpd_party_leader = "Thälmann";

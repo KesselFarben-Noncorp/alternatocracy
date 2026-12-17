@@ -1,0 +1,76 @@
+title: ASPD faces the change in programme!
+subtitle: National-revolutionary line is facing the death...
+tags: event
+view-if: year == 1928 and month == 10 and weeks >= 2
+max-visits: 1
+priority: -1
+new-page: true
+
+The Old Social Democratic Party (ASPD)—a right-wing splinter party of the SPD in Saxony formed in the wake of the Saxon Crisis—now faces a crisis of relevance. Recent polls have proven that its existence was merely reactionary rather than enduring, revealing that the national-revolutionary stance adopted in early 1928 was always a dead end. Its ideology of "national social democracy," blended with National Bolshevik agitation, has proven to be a failure—unable to attract socialists, the bourgeoisie, or the Conservative Revolution.
+
+As a result, on October 12, Wilhelm Buck resolved to finally dissociate the party from patriotic leagues and right-wing elements, stripping all national-revolutionary planks from the party program. This move would force the expulsion—or voluntary resignation—of Ernst Niekisch, August Winnig, Richard Schapke, and Erich Mossakowski. In response, the national-revolutionary faction has rallied alongside left-leaning members of the Conservative Revolution and sympathetic patriotic leagues (including the National Bolsheviks in the Bund Oberland) to resist their total purge. Together, they aim to force Buck to reverse course—and perhaps even demand his resignation, putting Ernst Niekisch forward as the new leader of the ASPD.
+
+- @result: Wilhelm Buck...
+
+@result
+on-arrival: {!
+
+Q.aspd_revolutionary_points = 1;
+
+if (Q.nationalism * 1.1 > Q.pro_republic) Q.aspd_revolutionary_points += 1;
+if (Q.nationalism * 0.8 > Q.pro_republic) Q.aspd_revolutionary_points += 1;
+if (Q.aspd_relation < -5) Q.aspd_revolutionary_points += 1;
+
+if (Q.spd_reformist == 1) Q.aspd_revolutionary_points  -= 1;
+if (Q.spd_left) Q.aspd_revolutionary_points += 1;
+
+if (Q.spd_r > 30) Q.aspd_revolutionary_points -= 1;
+if (Q.spd_r < 25) Q.aspd_revolutionary_points += 1;
+
+if (Q.reformists_resign) Q.aspd_revolutionary_points -= 1;
+if (Q.unions_independent) (
+    if (Q.pro_republic >= Q.nationalism * 1.1) {
+        Q.aspd_revolutionary_points -= 1    
+    } else {
+        Q.aspd_revolutionary_points += 1;
+    }
+)
+if (Q.neorev_split) Q.aspd_revolutionary_points += 1;
+if (Q.labor_dissent > 30) Q.aspd_revolutionary_points += 1
+
+if (Q.westarp_remains) Q.aspd_revolutionary_points += 1;
+
+if (Q.peoples_party) Q.aspd_revolutionary_points -= 2;
+if (Q.peoples_party_support >= 6) -= 1;
+if (!Q.spd_in_government) += 1;
+if (Q.z_relation + Q.dvp_relation + Q.ddp_relation > 130) {
+    Q.aspd_revolutionary_points -= 1;
+} else {
+    Q.aspd_revolutionary_points += 1;
+}
+
+// Sum votes_pct of all parties whose ideo_score is 16-20 (far-right band)
+let farRightTotal = 0;
+for (const p of Q.parties) {
+    const scoreKey = p + '_ideo_score';
+    const votesKey = p + '_votes';
+    if (Q[scoreKey] !== undefined && Q[scoreKey] >= 16 && Q[scoreKey] <= 20) {
+        farRightTotal += (Q[votesKey] || 0);
+    }
+}
+if (farRightTotal > 20) Q.aspd_revolutionary_points += 1;
+
+if (Q.aspd_revolutionary_points > 5) Q.aspd_natbol = 1;
+
+!}
+go-to: aspd_natbol if aspd_natbol; aspd_reformist if not aspd_natbol
+
+@aspd_natbol
+on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
+
+= ASPD faces the leadership change!
+
+@aspd_reformist
+on-arrival: nationalism -= 3
+
+= National Revolutionary line is dead!
