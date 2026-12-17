@@ -6,7 +6,7 @@ max-visits: 1
 priority: -1
 new-page: true
 
-<figure class="face-figure"><img class="face-img" src="img/aspd.png" alt="" style="width: 260px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;"></figure>
+<figure class="face-figure"><img class="face-img" src="img/aspd.png" alt="" style="--w: 260px; --r: auto; --pos: center; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
 
 The Old Social Democratic Party (ASPD)—a right-wing splinter party of the SPD in Saxony formed in the wake of the Saxon Crisis—now faces a crisis of relevance. Recent polls have proven that its existence was merely reactionary rather than enduring, revealing that the national-revolutionary stance adopted in early 1928 was always a dead end. Its ideology of "national social democracy," blended with National Bolshevik agitation, has proven to be a failure—unable to attract socialists, the bourgeoisie, or the Conservative Revolution. Worse still, the union functionaries in Saxony's textile industry who initially backed the breakaway faction have abandoned the party in protest, leaving the ASPD alienated from organized labor and expelled from the Reichsbanner.
 
@@ -73,7 +73,7 @@ on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
 
 = ASPD faces the leadership change!
 
-<figure class="face-figure"><img class="face-img" src="img/portraits/niekisch.jpg" alt="" style="width: 260px; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top;"></figure>
+<figure class="face-figure"><img class="face-img" src="img/portraits/niekisch.jpg" alt="" style="--w: 260px; --r: 1 / 1; --pos: top; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
 
 With the party's moderate base hollowed out—absorbed either by its parent party or more attractive bourgeois rivals—Wilhelm Buck lost the momentum needed to purge the revolutionary nationalists. Under a swift counteroffensive from the newly forged October *Führertagung* front, Buck was easily ousted and replaced by Ernst Niekisch.
 
