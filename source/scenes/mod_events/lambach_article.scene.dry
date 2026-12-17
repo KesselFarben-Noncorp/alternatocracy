@@ -9,7 +9,7 @@ new-page: true
 
 = Walther Lambach's Affair
 
-<figure class="face-figure"><img class="face-img" src="img/portraits/lambach.jpg" alt="" style="--w: 260px; --r: 1 / 1; --pos: top; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
+<figure class="face-figure"><img class="face-img" src="img/portraits/lambach.jpg" alt="" style="--w: 260px; --r: 4 / 5; --pos: 50% 20%; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
 
 Following catastrophic election results for the DNVP, Kuno von Westarp's current strategy—and with it, his authority—lay in ruins. [? if landvolkbewegung: Natural allies of Westarp, the agricultural leagues united under the National Rural League umbrella, have been considerably weakened by recent events. Meanwhile, Hugenberg's allies in the Pan-German League managed to push forward several radical and völkisch candidates, including Paul Bang of East Saxony. ?] [? if dnvp_in_government: Despite the continuation of the coalition under Marx, the DNVP's trust in its coalition partners has been shattered, forcing the party leadership to reckon with the rise of single-issue special interest parties. ?] [? if not dnvp_in_government: Pushed out of government, the DNVP's old status quo has finally collapsed, paving the way for new political directions—with a majority inside the party predicting that Westarp will not last much longer. ?]
 
@@ -31,7 +31,7 @@ The press reactions to Lambach’s article, which the *Handels-Wacht* published 
 
 However, the fiercest reaction came from the Hamburg regional branch and the *Bismarckjugend*’s leader, Hermann Otto Sieveking. He rejected the claim that German youth had abandoned monarchism, declaring that if Lambach was no longer a monarchist, he was no longer a part of the DNVP and should be expelled.
 
-<figure class="face-figure"><img class="face-img" src="img/portraits/hugenberg.jpg" alt="" style="--w: 260px; --r: 1 / 1; --pos: top; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
+<figure class="face-figure"><img class="face-img" src="img/portraits/hugenberg.jpg" alt="" style="--w: 260px; --r: 4 / 5; --pos: 50% 20%; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
 
 Pan-German radicals and Alfred Hugenberg soon seized upon the article to launch a broader offensive against Lambach, accusing him and the Christian-Social trade union wing of betraying the party and turning their backs on the Kaiser and the monarchy. Hugenberg’s media empire began attacking Lambach’s reputation and demanding his immediate expulsion, while simultaneously portraying Westarp as the weak, indecisive leader of a faltering party.
 
