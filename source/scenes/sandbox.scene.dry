@@ -8,10 +8,6 @@ go-to: sandbox_menu
 
 @sandbox_menu
 
-- @technical: Technical work
-
-@technical
-
 - @set
 - @set_p
 - @set_c
@@ -21,11 +17,102 @@ go-to: sandbox_menu
 - @checkcond: Check condition
 - @callfn: Function calls
 - @null: Null variables?
-- @sanity_check: Sanity_check
 - @setpath: General JS, paths, States.
 - @timers
 - @t_timers: All timers
 - @css_tool: CSS editor
+- @achieve: Achieve
+- @sandbox_menu: Back
+
+@achieve
+on-display: {!
+if (!window.dendryUI.injectAchiever) {
+    window.dendryUI.injectAchiever = function() {
+        var container = document.getElementById('achiever');
+        if (!container) return;
+        container.innerHTML = '';
+
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'achievement name, e.g. my_achievement';
+        input.style.cssText =
+            'background:#111; color:#0f0; border:1px solid #0f0;' +
+            'padding:6px 10px; font-family:monospace; font-size:13px;' +
+            'width:60%; outline:none; border-radius:2px;';
+
+        var btn = document.createElement('button');
+        btn.textContent = 'Achieve';
+        btn.style.cssText =
+            'margin-left:8px; background:#0f0; color:#000; border:none;' +
+            'padding:6px 12px; font-family:monospace; font-size:13px;' +
+            'cursor:pointer; border-radius:2px;';
+
+        var status = document.createElement('p');
+        status.style.cssText = 'font-size:12px; margin-top:6px; min-height:16px; word-break:break-all;';
+
+        var current = document.createElement('div');
+        current.style.cssText = 'font-size:11px; margin-top:10px; color:#888; max-height:150px; overflow-y:auto; word-break:break-all;';
+
+        function listAchievements() {
+            var engine = window.dendryUI.dendryEngine;
+            var names = Object.keys(engine.state.achievements || {});
+            current.textContent = 'Current achievements: ' + (names.length ? names.join(', ') : '(none)');
+        }
+
+        function applyAchieve() {
+            var name = input.value.trim();
+            if (!name) return;
+
+            if (!/^[a-zA-Z0-9_]+$/.test(name)) {
+                status.style.color = '#f55';
+                status.textContent = '✗ Use only letters, numbers and underscores.';
+                return;
+            }
+
+            var engine = window.dendryUI.dendryEngine;
+            var already = !!(engine.state.achievements && engine.state.achievements[name]);
+
+            try {
+                engine.achieve(name);
+            } catch (err) {
+                status.style.color = '#f55';
+                status.textContent = '✗ Error: ' + err.message;
+                return;
+            }
+
+            status.style.color = '#5f5';
+            status.textContent = already
+                ? '✓ ' + name + ' was already achieved (re-applied).'
+                : '✓ Achieved: ' + name;
+            input.value = '';
+            listAchievements();
+
+            if (window.updateSidebar) window.updateSidebar();
+            if (window.updateBottomPanel) window.updateBottomPanel();
+        }
+
+        btn.addEventListener('click', applyAchieve);
+        input.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') applyAchieve();
+        });
+
+        container.appendChild(input);
+        container.appendChild(btn);
+        container.appendChild(status);
+        container.appendChild(current);
+        listAchievements();
+    };
+}
+
+window.dendryUI.injectAchiever();
+!}
+
+= Grant any achievement by name.
+
+{!<div id="achiever"></div>!}
+
+*Calls `engine.achieve(name)`: sets the achievement, the `achievement_<name>` and `game_achievement_<name>` qualities, and saves it to localStorage.*
+
 - @sandbox_menu: Back
 
 @setpath
@@ -203,7 +290,7 @@ window.dendryUI.injectPathSetter();
 
 *This bypasses all engine validation and side effects — same caveat as `@setvar`, but broader in scope. Save before use.*
 
-- @technical: Back
+- @sandbox_menu: Back
 
 @callfn
 on-display: {!
@@ -325,11 +412,11 @@ window.dendryUI.injectFnCaller();
 
 *this resolves and invokes any path under `window`. Args are evaluated as JS with `Q` and `state` in scope. Use with care.*
 
-- @technical: Back
+- @sandbox_menu: Back
 
 @sanity_check
 title: Save Sanity Check
-go-to: technical
+go-to: sandbox_menu
 on-arrival: {!
 
 var sc_errors = [];
@@ -526,7 +613,7 @@ Errors: [+ sc_error_count +] · Warnings: [+ sc_warning_count +] · Passed check
 [+ sc_ok_str +]
 
 - @sanity_check: Run again.
-- @technical: Back
+- @sandbox_menu: Back
 
 
 
@@ -553,7 +640,7 @@ Here are the null variables:
 
 [+ null_qualities +]
 
-- @technical: Go back.
+- @sandbox_menu: Go back.
 
 @checkcond
 on-display: {!
@@ -645,7 +732,7 @@ window.dendryUI.injectCondChecker();
 
 *Supports full JS expressions: `&&`, `||`, comparisons, nested paths, even calling functions on Q. Read-only — does not modify state.*
 
-- @technical: Back
+- @sandbox_menu: Back
 
 @getvar
 on-display: {!
@@ -726,7 +813,7 @@ window.dendryUI.injectVarGetter();
 
 *Read-only: this does not modify game state.*
 
-- @technical: Back
+- @sandbox_menu: Back
 
 @setvar
 on-display: {!
@@ -845,7 +932,7 @@ window.dendryUI.injectVarSetter();
 
 *Reminder: changes here are not run through any game logic — they bypass validation, normalization, and any side effects that normally fire when these variables change elsewhere. Use with care, and consider saving before edits.*
 
-- @technical: Back
+- @sandbox_menu: Back
 
 @goto
 on-display: {!
@@ -903,11 +990,11 @@ is-special: false
 
 {!<div id="scene-jumper"></div>!}
 
-- @technical: Back
+- @sandbox_menu: Back
 
 
 @t_timers
-go-to: technical
+go-to: sandbox_menu
 
 [+ advisor_action_timer +]
 [+ confronting_nazis_timer +]
@@ -984,7 +1071,7 @@ subtitle: When I add new stuff, new stuff won't be integrated into root, and sin
 Set timers
 
 - @sure: Sure.
-- @technical: Back.
+- @sandbox_menu: Back.
 
 @sure
 on-arrival: {!
@@ -1016,7 +1103,7 @@ Q.timers = ['advisor_action', 'confronting_nazis', 'crisis_program',
             // intel
             'intelligence'];
 !}
-go-to: technical
+go-to: sandbox_menu
 
 @set
 title: Reichstag Election time to default
@@ -1024,7 +1111,7 @@ title: Reichstag Election time to default
 Set election time to default?
 
 - @yes: Sure.
-- @technical: No.
+- @sandbox_menu: No.
 
 @yes
 on-arrival: {!
@@ -1037,7 +1124,7 @@ if (Q.next_election_month > 12) {
 }
 Q.next_election_time = Q.time + 2;
 !}
-go-to: technical
+go-to: sandbox_menu
 
 @set_p
 title: Presidential Election time to default
@@ -1045,7 +1132,7 @@ title: Presidential Election time to default
 Set p. election time to default?
 
 - @yesp: Yes.
-- @technical: No.
+- @sandbox_menu: No.
 
 @yesp
 on-arrival: {!
@@ -1057,7 +1144,7 @@ if (Q.next_presidential_election_month > 12) {
 }
 Q.next_presidential_election_time = Q.time + 2;
 !}
-go-to: technical
+go-to: sandbox_menu
 
 
 
@@ -1070,7 +1157,7 @@ title: Party Congress time to default
 Set party congress time to default?
 
 - @yesc: Yes.
-- @technical: No.
+- @sandbox_menu: No.
 
 @yesc
 on-arrival: {!
@@ -1081,7 +1168,7 @@ if (Q.party_congress_month > 12) {
     Q.party_congress_year += 1;
 }
 !}
-go-to: technical
+go-to: sandbox_menu
 
 
 
@@ -1721,4 +1808,4 @@ title: CSS editor
 
 *Changes live in the page only. They survive scene changes but not a page reload, and they are not stored in saves. Use "Show injected CSS" to copy rules into your stylesheet once you like them.*
 
-- @technical: Back
+- @sandbox_menu: Back
