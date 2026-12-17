@@ -73,7 +73,7 @@ on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
 
 = ASPD faces the leadership change!
 
-<figure class="face-figure"><img class="face-img" src="img/portraits/niekisch.jpg" alt="" style="--w: 260px; --r: 1 / 1; --pos: top; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
+<figure class="face-figure"><img class="face-img" src="img/portraits/niekisch.jpg" alt="" style="--w: 260px; --r: 4 / 5; --pos: 50% 20%; width: var(--w); height: auto; aspect-ratio: var(--r); object-fit: cover; object-position: var(--pos);"></figure>
 
 With the party's moderate base hollowed out—absorbed either by its parent party or more attractive bourgeois rivals—Wilhelm Buck lost the momentum needed to purge the revolutionary nationalists. Under a swift counteroffensive from the newly forged October *Führertagung* front, Buck was easily ousted and replaced by Ernst Niekisch.
 
