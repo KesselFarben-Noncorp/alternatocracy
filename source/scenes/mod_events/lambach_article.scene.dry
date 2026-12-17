@@ -9,7 +9,9 @@ new-page: true
 
 = Walther Lambach's Affair
 
-<figure class="face-figure" style="max-width: 260px;"><img class="face-img" src="img/portraits/lambach.jpg" alt="Lambach's Article"></figure>
+<figure class="face-figure">
+  <img class="face-img" src="img/portraits/lambach.jpg" alt="Lambach's Article" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
+</figure>
 
 Following catastrophic election results for the DNVP, Kuno von Westarp's current strategy—and with it, his authority—lay in ruins. [? if landvolkbewegung: Natural allies of Westarp, the agricultural leagues united under the National Rural League umbrella, have been considerably weakened by recent events. Meanwhile, Hugenberg's allies in the Pan-German League managed to push forward several radical and völkisch candidates, including Paul Bang of East Saxony. ?] [? if dnvp_in_government: Despite the continuation of the coalition under Marx, the DNVP's trust in its coalition partners has been shattered, forcing the party leadership to reckon with the rise of single-issue special interest parties. ?] [? if not dnvp_in_government: Pushed out of government, the DNVP's old status quo has finally collapsed, paving the way for new political directions—with a majority inside the party predicting that Westarp will not last much longer. ?]
 

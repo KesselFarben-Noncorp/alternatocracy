@@ -6,6 +6,10 @@ max-visits: 1
 priority: -1
 new-page: true
 
+<figure class="face-figure">
+  <img class="face-img" src="img/aspd.png" alt="ASPD" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
+</figure>
+
 The Old Social Democratic Party (ASPD)—a right-wing splinter party of the SPD in Saxony formed in the wake of the Saxon Crisis—now faces a crisis of relevance. Recent polls have proven that its existence was merely reactionary rather than enduring, revealing that the national-revolutionary stance adopted in early 1928 was always a dead end. Its ideology of "national social democracy," blended with National Bolshevik agitation, has proven to be a failure—unable to attract socialists, the bourgeoisie, or the Conservative Revolution.
 
 As a result, on October 12, Wilhelm Buck resolved to finally dissociate the party from patriotic leagues and right-wing elements, stripping all national-revolutionary planks from the party program. This move would force the expulsion—or voluntary resignation—of Ernst Niekisch, August Winnig, Richard Schapke, and Erich Mossakowski. In response, the national-revolutionary faction has rallied alongside left-leaning members of the Conservative Revolution and sympathetic patriotic leagues (including the National Bolsheviks in the Bund Oberland) to resist their total purge. Together, they aim to force Buck to reverse course—and perhaps even demand his resignation, putting Ernst Niekisch forward as the new leader of the ASPD.
@@ -69,6 +73,10 @@ go-to: aspd_natbol if aspd_natbol; aspd_reformist if not aspd_natbol
 on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
 
 = ASPD faces the leadership change!
+
+<figure class="face-figure">
+  <img class="face-img" src="img/portraits/niekisch.jpg" alt="Ernst Niekisch" style="width: 260px; height: 320px; object-fit: cover; object-position: top;">
+</figure>
 
 @aspd_reformist
 on-arrival: nationalism -= 3
