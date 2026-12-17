@@ -988,6 +988,81 @@ function applyEvents() {
         Q.landvolkbewegung_trigger = 1;
     }
 
+    if (Q.year == 1928 && Q.month == 8 && Q.rlb_election_flavor_1 != 1) {
+    Q.rlb_election_flavor_1 = 1;
+        Q.karl_hepp_votes = Q.karl_hepp_votes || 0;
+        Q.martin_schiele_votes = Q.martin_schiele_votes || 0;
+
+    if (Q.landvolkbewegung == 1) { 
+        Q.martin_schiele_votes += 2;
+        Q.karl_hepp_votes -= 1;
+    } else {
+        Q.martin_schiele_votes += 1;
+        Q.karl_hepp_votes += 2;
+    }
+
+    if (Q.rural_dnvp < 40) {
+        Q.martin_schiele_votes -= 1;
+        Q.karl_hepp_votes += 1;
+    }
+
+    if (Q.johansen_plan >= 1) {
+        Q.karl_hepp_votes += 1;
+    }
+
+    if (Q.rural_dnvp > 30) {
+        Q.martin_schiele_votes += 1;
+    }
+
+    if (Q.rural_cnbl > 10) {
+        Q.karl_hepp_votes += 1;
+    }
+
+    
+    if (Q.rural_other > 10) {
+        Q.karl_hepp_votes += 2;
+    } else if (Q.rural_other > 5) {
+        Q.karl_hepp_votes += 1;
+    } else {
+        Q.karl_hepp_votes -= 1
+    } 
+
+    if (Q.dnvp_in_government) {
+        Q.martin_schiele_votes += 2;
+    }
+
+    if (Q.landvolkbewegung_coup <= 0) {
+        Q.karl_hepp_votes += 1;
+    } else {
+        Q.martin_schiele_votes += 1;
+    }
+
+    if (Q.cnbl_votes > 2.8) {
+        Q.karl_hepp_votes += 1;
+    } else {
+        Q.karl_hepp_votes -= 1;
+        Q.martin_schiele_votes += 1;
+    }
+
+    if (Q.dbp_votes >= 2.3) {
+        Q.karl_hepp_votes += 1;
+    }
+
+    if (Q.rural_spd >= 10) {
+        Q.karl_hepp_votes += 1;
+    }
+
+    if (Q.karl_hepp_votes > Q.martin_schiele_votes) {
+        Q.rlb_party_leader = "Hepp";
+        Q.rlb_ideology = "Populist Agrarian Conservatism";
+        Q.rlb_election_flavor_2 = 1;
+        this.achieve('karl_hepp_rlb');
+    } else {
+        Q.rlb_party_leader = "Schiele";
+        Q.rlb_election_flavor_2 = 2;
+    }
+}
+
     if (Q.year == 1928 && Q.month == 9 && Q.stahlhelm_furstenwalde != 1) {
         Q.stahlhelm_furstenwalde = 1;
     
