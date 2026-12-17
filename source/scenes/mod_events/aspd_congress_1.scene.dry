@@ -25,28 +25,28 @@ if (Q.nationalism * 1.1 > Q.pro_republic) Q.aspd_revolutionary_points += 1;
 if (Q.nationalism * 0.8 > Q.pro_republic) Q.aspd_revolutionary_points += 1;
 if (Q.aspd_relation < -5) Q.aspd_revolutionary_points += 1;
 
-if (Q.spd_reformist == 1) Q.aspd_revolutionary_points  -= 1;
+if (Q.spd_reformist == 1) Q.aspd_revolutionary_points -= 1;
 if (Q.spd_left) Q.aspd_revolutionary_points += 1;
 
 if (Q.spd_r > 30) Q.aspd_revolutionary_points -= 1;
 if (Q.spd_r < 25) Q.aspd_revolutionary_points += 1;
 
 if (Q.reformists_resign) Q.aspd_revolutionary_points -= 1;
-if (Q.unions_independent) (
+if (Q.unions_independent) {
     if (Q.pro_republic >= Q.nationalism * 1.1) {
-        Q.aspd_revolutionary_points -= 1    
+        Q.aspd_revolutionary_points -= 1;
     } else {
         Q.aspd_revolutionary_points += 1;
     }
-)
+}
 if (Q.neorev_split) Q.aspd_revolutionary_points += 1;
-if (Q.labor_dissent > 30) Q.aspd_revolutionary_points += 1
+if (Q.labor_dissent > 30) Q.aspd_revolutionary_points += 1;
 
 if (Q.westarp_remains) Q.aspd_revolutionary_points += 1;
 
 if (Q.peoples_party) Q.aspd_revolutionary_points -= 2;
-if (Q.peoples_party_support >= 6) -= 1;
-if (!Q.spd_in_government) += 1;
+if (Q.peoples_party_support >= 6) Q.aspd_revolutionary_points -= 1;
+if (!Q.spd_in_government) Q.aspd_revolutionary_points += 1;
 if (Q.z_relation + Q.dvp_relation + Q.ddp_relation > 130) {
     Q.aspd_revolutionary_points -= 1;
 } else {
@@ -62,6 +62,7 @@ for (const p of Q.parties) {
         farRightTotal += (Q[votesKey] || 0);
     }
 }
+
 if (farRightTotal > 20) Q.aspd_revolutionary_points += 1;
 
 if (Q.aspd_revolutionary_points > 5) Q.aspd_natbol = 1;
