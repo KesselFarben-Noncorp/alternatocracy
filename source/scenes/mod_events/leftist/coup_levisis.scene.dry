@@ -1,7 +1,7 @@
 title: Old Guard coups us...
 subtitle: Paul Levi falls...
 tags: event
-view-if: spd_left_win = 1 and year == 1928 and ((center_dissent + reformist_dissent + labor_dissent > 120) or (labor_strength + center_strength + reformist_strength > 50))
+view-if: spd_left_win = 1 and year == 1928 and ((center_dissent + reformist_dissent + labor_dissent > 120) or (labor_strength + center_strength + reformist_strength > 50)) and month >= 5
 max-visits: 1
 new-page: true
 face-image: img/portraits/LeviPaul.jpg

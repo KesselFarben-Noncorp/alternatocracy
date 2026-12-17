@@ -1,0 +1,13 @@
+title: Grassroots check our success..
+subtitle:GG bum
+tags: event
+view-if: spd_left_win = 1 and year == 1929
+max-visits: 1
+new-page: true
+face-image: img/portraits/LeviPaul.jpg
+
+WIP rn
+
+on-arrival: {!
+window.SidebarRemoval() 
+!}
