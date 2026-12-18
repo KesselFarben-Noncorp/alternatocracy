@@ -101,6 +101,7 @@ var flagSlugMap = {
   "German Republic": "weimar_reformed",
   "German Council Republic": "council_republic",
   "People's Republic of Germany": "communist_republic",
+  "National German People's Republic": "china_germany",
   "German National State": "national_state",
   "German Empire": "empire",
   "German State": "junta",
