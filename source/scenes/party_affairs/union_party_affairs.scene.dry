@@ -15,8 +15,14 @@ What should we do?
 
 - @influence_adgb: Influence ADGB's policies.
 - @influence_spd: Unions pressure us to do their biding.
+- @please: Free wtb
 - @return: Leave
 - @easy_discard
+
+@please
+on-arrival: wtb_support += 2
+
+Ok.
 
 @influence_spd
 subtitle: Labor has gotten considerably strong and with their resistance, they require more control and voice in the matter of party politics.
