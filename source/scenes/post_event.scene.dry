@@ -515,7 +515,7 @@ function applyYearlyShifts() {
         Q.old_middle_wp += 6/12;                                 
         Q.old_middle_vrp += 3/12;                                 
         Q.new_middle_wp += 5/12;                                 
-        Q.new_middle_vrp += 4/12;                                
+        Q.new_middle_vrp += 2/12;                                
         Q.old_middle_dvp -= 8/12;
         Q.new_middle_dvp -= 12/12;
         Q.old_middle_ddp -= 6/12;
@@ -1101,6 +1101,12 @@ function applyEvents() {
 function applyFactions() {
     // DNVP faction strength modifiers
 
+    Q.dnvp_hug_str += Q.nationalism / 50;
+    Q.dnvp_yc_str += Q.pro_republic / 80;
+    Q.dnvp_cn_str += Q.socialism / 80;
+    Q.dnvp_cn_str += Q.nationalism / 90 + Q.pro_republic / 90;
+
+
     if (Q.year == 1928) {
         if (Q.spd_in_government) {
             Q.dnvp_hug_str += 4.5;
@@ -1132,7 +1138,7 @@ function applyFactions() {
         if (Q.month >= 8) {
             if (Q.westarp_remains) {
                 Q.dnvp_cn_str += 6.0;
-                Q.dnvp_cs_str += 3.0;
+                Q.dnvp_cs_str += 4.0;
                 Q.dnvp_yc_str += 1.5;
             } else {
                 Q.dnvp_hug_str += 6.0;
@@ -1161,8 +1167,61 @@ function applyFactions() {
 
     // non year based
 
+    if (Q.agricultural_finance > 0) {
+        Q.dnvp_agr_str -= 4 * Q.agricultural_finance
+    }
+    if (Q.pro_consumer > 0) {
+        Q.dnvp_cs_str -= 2 * Q.pro_consumer;
+        Q.dnvp_agr_str += 1 * Q.pro_consumer;
+        if (Q.nationalism > 60 || Q.landvolkbewegung) {
+            Q.dnvp_hug_str += 2 * Q.pro_consumer;
+        }
+    }
+    if (Q.state_buyer > 0) {
+        Q.dnvp_agr_str -= 5;
+        Q.dnvp_cn_str += 5;
+        Q.dnvp_cs_str -= 2;
+        Q.dnvp_yc_str -= 2;
+    }
+
+    if (Q.reparations == -2) {
+        Q.dnvp_yc_str += 5;
+        Q.dnvp_cs_str += 2;
+        Q.dnvp_hug_str -= 2;
+    }
+
+    if (Q.eu == 1) {
+        Q.dnvp_hug_str -= 5;
+        Q.dnvp_cs_str += 4;
+        Q.dnvp_cn_str += 2;
+        Q.dnvp_yc_str += 6
+        Q.dnvp_agr_str -= 4;
+    }
+
+    if (Q.major_curriculum == "democratic") {
+        Q.dnvp_yc_str += 2;
+    } else if (Q.minor_curriculum == "democratic") {
+        Q.dnvp_yc_str += 1;
+    }
+
+    if (Q.upper_tax_rates > 0) {
+        Q.dnvp_hug_str += 2 * Q.upper_tax_rates;
+    }
+
+    if (Q.lower_tax_rates > 0) {
+        Q.dnvp_cs_str += 2 * Q.lower_tax_rates;
+    }
+
+    if (Q.civil_servant_salaries > 0) {
+        Q.dnvp_cn_str += 1 * Q.civil_servant_salaries;
+        Q.dnvp_cs_str += 2 * Q.civil_servant_salaries;
+        Q.dnvp_yc_str += 3 * Q.civil_servant_salaries;
+    }
+
+
     if (Q.welfare < 0) Q.dnvp_cs_str += 3.8 * Math.abs(Q.welfare);
     if (Q.workers_aid < 0) Q.dnvp_cs_str += 1.5 * Math.abs(Q.workers_aid);
+    
 
     if (Q.unions_independent) Q.dnvp_cs_str *= 1.06;
     if (Q.labor_dissent > 30 && !Q.unions_independent) {
@@ -1191,6 +1250,34 @@ function applyFactions() {
     }
     if (Q.tariffs < 0) Q.dnvp_agr_str += 3.0 * Math.abs(Q.tariffs);
     if (Q.land_reform > 0) Q.dnvp_agr_str += 6.0 * Q.land_reform;
+
+    // ---- Demographics: who votes DNVP shifts the wings (zero-sum, 0 at the start) ----
+    var DEM_W = {
+        rural_farmers:    { agr: 0.8, hug: 0.2 },
+        rural_landowners: { cn: 0.6, agr: 0.2, hug: 0.2 },
+        rural_agri:       { agr: 0.6, cs: 0.4 },
+        old_middle:       { hug: 0.45, cn: 0.35, cs: 0.2 },
+        new_middle:       { yc: 0.45, cs: 0.35, cn: 0.2 },
+        workers_youth:    { cs: 0.4, yc: 0.3, hug: 0.3 },
+        workers:          { cs: 0.7, yc: 0.15, hug: 0.15 },
+        catholics:        { cs: 0.8, yc: 0.2 }
+    };
+    var dem = { cs: 0, cn: 0, agr: 0, yc: 0, hug: 0 }, demTotal = 0;
+    for (var l of leafList()) {
+        var w = DEM_W[l.id] || DEM_W[l.parent];
+        if (!w) continue;
+        var m = l.pop * (1 - (Q[l.id + '_unemp_pct'] || 0) / 100) * (Q[l.id + '_dnvp_normalized'] || 0) / 100;
+        for (var k in w) dem[k] += m * w[k];
+        demTotal += m;
+    }
+    if (demTotal > 0) {
+        for (var k in dem) {
+            if (Q['dnvp_dem_' + k] === undefined) Q['dnvp_dem_' + k] = dem[k] / demTotal;
+            Q['dnvp_' + k + '_str'] += 30 * (dem[k] / demTotal - Q['dnvp_dem_' + k]);   // 30 = strength
+        }
+    }
+    if (Q.unemployed > 10) Q.dnvp_hug_str += 0.4 * (Q.unemployed - 10);
+    if (Q.dnvp_votes < 10) Q.dnvp_hug_str += 0.5 * (10 - Q.dnvp_votes);
 
     // Clamp individual strengths to >= 0, then scale down proportionally if total > 500
     const keys = [
