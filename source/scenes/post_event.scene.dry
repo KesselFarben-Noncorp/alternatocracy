@@ -1098,6 +1098,125 @@ function applyEvents() {
     }
 }
 
+function applyFactions() {
+    // DNVP faction strength modifiers
+
+    if (Q.year == 1928) {
+        if (Q.spd_in_government) {
+            Q.dnvp_hug_str += 3;
+        }
+
+        if (Q.dnvp_r > 17) {
+            Q.dnvp_cs_str += 2;      // Christian-Social
+            Q.dnvp_cn_str += 6;      // Conservative-National
+            Q.dnvp_agr_str += 3;     // Agrarian
+            Q.dnvp_yc_str += 2;      // Young Conservative
+        } else if (Q.dnvp_r > 16) {
+            Q.dnvp_cs_str += 4;
+            Q.dnvp_cn_str += 3;
+            Q.dnvp_agr_str += 1;
+            Q.dnvp_yc_str += 2;
+        } else if (Q.dnvp_r > 15) {
+            Q.dnvp_cs_str += 3;
+            Q.dnvp_cn_str += 1;
+            Q.dnvp_yc_str += 2;
+        } else if (Q.dnvp_r > 14) {
+            Q.dnvp_hug_str += 2;     // Hugenberg radical wing
+            Q.dnvp_cs_str += 1;
+            Q.dnvp_yc_str += 1;
+        } else {
+            Q.dnvp_hug_str += 4;
+        }
+
+        if (Q.month >= 8) {
+            if (Q.westarp_remains) {
+                Q.dnvp_cn_str += 4;
+                Q.dnvp_cs_str += 2;
+                Q.dnvp_yc_str += 1;
+            } else {
+                Q.dnvp_hug_str += 4;
+            }
+        }
+
+        if (Q.landvolkbewegung) {
+            Q.dnvp_hug_str += 1;
+            if (Q.month >= 6) {
+                if (Q.johansen_plan) {
+                    Q.dnvp_agr_str -= 1;
+                    Q.dnvp_hug_str += 1;
+                } else {
+                    Q.dnvp_hug_str += 2;
+                    Q.dnvp_cn_str -= 2;
+                    Q.dnvp_agr_str -= 3;
+                }
+            }
+        } else {
+            Q.dnvp_hug_str -= 1;
+            Q.dnvp_agr_str += 2;
+            Q.dnvp_cn_str += 2;
+        }
+    }
+
+    // non year based
+
+    if (Q.welfare < 0) Q.dnvp_cs_str += 2.5 * Math.abs(Q.welfare);
+
+    if (Q.unions_independent) Q.dnvp_cs_str *= 1.06;
+
+    if (Q.commercialized_media >= 3 || Q.radio >= 1) {
+        Q.dnvp_hug_str -= 2.0;
+    }
+
+    if (Q.spd_reformist) {
+        Q.dnvp_cs_str += 2;
+        Q.dnvp_yc_str += 1;
+
+    }
+    if (Q.spd_left) {
+        Q.dnvp_hug_str += 2;
+        Q.dnvp_cn_str += 1;
+    }
+    if (Q.dnvp_in_government) {
+        Q.dnvp_agr_str += 3;
+        Q.dnvp_cn_str += 2;
+    }
+    if (Q.spd_in_government) {
+        Q.dnvp_hug_str += 3;
+    }
+    if (Q.tariffs < 0) Q.dnvp_agr_str += 2 * Math.abs(Q.tariffs);
+    if (Q.land_reform > 0) Q.dnvp_agr_str += 4 * Q.land_reform;
+
+    // Clamp individual strengths to >= 0, then scale down proportionally if total > 500
+    const keys = [
+        "dnvp_cs_str",
+        "dnvp_cn_str",
+        "dnvp_agr_str",
+        "dnvp_yc_str",
+        "dnvp_hug_str"
+    ];
+
+    for (const k of keys) {
+        Q[k] = Math.max(0, Q[k] || 0);
+    }
+
+    const total = keys.reduce((sum, k) => sum + Q[k], 0);
+    if (total > 500) {
+        const scale = 500 / total;
+        let allocated = 0;
+
+        for (let i = 0; i < keys.length; i++) {
+            const k = keys[i];
+            if (i === keys.length - 1) {
+                Q[k] = Math.max(0, 500 - allocated);
+            } else {
+                const nextVal = Math.floor(Q[k] * scale);
+                Q[k] = nextVal;
+                allocated += nextVal;
+            }
+        }
+    }
+}
+
 
 // ============================================================================
 // MONTHLY UPDATE
@@ -1130,6 +1249,7 @@ if (Q.month_actions >= 1) {
     applyLateCrisisPenalty();
     applyNsdapDecay();
     applyEvents();
+    applyFactions();
 }
 
 Q.last_advisor_action = 0;
