@@ -1103,88 +1103,94 @@ function applyFactions() {
 
     if (Q.year == 1928) {
         if (Q.spd_in_government) {
-            Q.dnvp_hug_str += 3;
+            Q.dnvp_hug_str += 4.5;
         }
 
         if (Q.dnvp_r > 17) {
-            Q.dnvp_cs_str += 2;      // Christian-Social
-            Q.dnvp_cn_str += 6;      // Conservative-National
-            Q.dnvp_agr_str += 3;     // Agrarian
-            Q.dnvp_yc_str += 2;      // Young Conservative
+            Q.dnvp_cs_str += 3.0;      // Christian-Social
+            Q.dnvp_cn_str += 9.0;      // Conservative-National
+            Q.dnvp_agr_str += 4.5;     // Agrarian
+            Q.dnvp_yc_str += 3.0;      // Young Conservative
         } else if (Q.dnvp_r > 16) {
-            Q.dnvp_cs_str += 4;
-            Q.dnvp_cn_str += 3;
-            Q.dnvp_agr_str += 1;
-            Q.dnvp_yc_str += 2;
+            Q.dnvp_cs_str += 6.0;
+            Q.dnvp_cn_str += 4.5;
+            Q.dnvp_agr_str += 1.5;
+            Q.dnvp_yc_str += 3.0;
         } else if (Q.dnvp_r > 15) {
-            Q.dnvp_cs_str += 3;
-            Q.dnvp_cn_str += 1;
-            Q.dnvp_yc_str += 2;
+            Q.dnvp_cs_str += 4.5;
+            Q.dnvp_cn_str += 1.5;
+            Q.dnvp_yc_str += 3.0;
+            Q.dnvp_hug_str += 4.5;
         } else if (Q.dnvp_r > 14) {
-            Q.dnvp_hug_str += 2;     // Hugenberg radical wing
-            Q.dnvp_cs_str += 1;
-            Q.dnvp_yc_str += 1;
+            Q.dnvp_hug_str += 6.5;     // Hugenberg radical wing
+            Q.dnvp_cs_str += 1.5;
+            Q.dnvp_yc_str += 1.5;
         } else {
-            Q.dnvp_hug_str += 4;
+            Q.dnvp_hug_str += 9.0;
         }
 
         if (Q.month >= 8) {
             if (Q.westarp_remains) {
-                Q.dnvp_cn_str += 4;
-                Q.dnvp_cs_str += 2;
-                Q.dnvp_yc_str += 1;
+                Q.dnvp_cn_str += 6.0;
+                Q.dnvp_cs_str += 3.0;
+                Q.dnvp_yc_str += 1.5;
             } else {
-                Q.dnvp_hug_str += 4;
+                Q.dnvp_hug_str += 6.0;
             }
         }
 
         if (Q.landvolkbewegung) {
-            Q.dnvp_hug_str += 1;
+            Q.dnvp_hug_str += 1.5;
+            Q.dnvp_agr_str -= 3;
             if (Q.month >= 6) {
                 if (Q.johansen_plan) {
-                    Q.dnvp_agr_str -= 1;
-                    Q.dnvp_hug_str += 1;
+                    Q.dnvp_agr_str -= 1.5;
+                    Q.dnvp_hug_str += 1.5;
                 } else {
-                    Q.dnvp_hug_str += 2;
-                    Q.dnvp_cn_str -= 2;
-                    Q.dnvp_agr_str -= 3;
+                    Q.dnvp_hug_str += 3.0;
+                    Q.dnvp_cn_str -= 3.0;
+                    Q.dnvp_agr_str -= 4.5;
                 }
             }
         } else {
-            Q.dnvp_hug_str -= 1;
-            Q.dnvp_agr_str += 2;
-            Q.dnvp_cn_str += 2;
+            Q.dnvp_hug_str -= 1.5;
+            Q.dnvp_agr_str += 3.0;
+            Q.dnvp_cn_str += 3.0;
         }
     }
 
     // non year based
 
-    if (Q.welfare < 0) Q.dnvp_cs_str += 2.5 * Math.abs(Q.welfare);
+    if (Q.welfare < 0) Q.dnvp_cs_str += 3.8 * Math.abs(Q.welfare);
+    if (Q.workers_aid < 0) Q.dnvp_cs_str += 1.5 * Math.abs(Q.workers_aid);
 
     if (Q.unions_independent) Q.dnvp_cs_str *= 1.06;
+    if (Q.labor_dissent > 30 && !Q.unions_independent) {
+        Q.dnvp_cs_str *= 1 + 0.05 * Math.min(1, (Q.labor_dissent - 30) / 40);
+    }
 
     if (Q.commercialized_media >= 3 || Q.radio >= 1) {
-        Q.dnvp_hug_str -= 2.0;
+        Q.dnvp_hug_str -= 3.0;
     }
 
     if (Q.spd_reformist) {
-        Q.dnvp_cs_str += 2;
-        Q.dnvp_yc_str += 1;
+        Q.dnvp_cs_str += 3.0;
+        Q.dnvp_yc_str += 1.5;
 
     }
     if (Q.spd_left) {
-        Q.dnvp_hug_str += 2;
-        Q.dnvp_cn_str += 1;
+        Q.dnvp_hug_str += 3.0;
+        Q.dnvp_cn_str += 1.5;
     }
     if (Q.dnvp_in_government) {
-        Q.dnvp_agr_str += 3;
-        Q.dnvp_cn_str += 2;
+        Q.dnvp_agr_str += 4.5;
+        Q.dnvp_cn_str += 3.0;
     }
     if (Q.spd_in_government) {
-        Q.dnvp_hug_str += 3;
+        Q.dnvp_hug_str += 4.5;
     }
-    if (Q.tariffs < 0) Q.dnvp_agr_str += 2 * Math.abs(Q.tariffs);
-    if (Q.land_reform > 0) Q.dnvp_agr_str += 4 * Q.land_reform;
+    if (Q.tariffs < 0) Q.dnvp_agr_str += 3.0 * Math.abs(Q.tariffs);
+    if (Q.land_reform > 0) Q.dnvp_agr_str += 6.0 * Q.land_reform;
 
     // Clamp individual strengths to >= 0, then scale down proportionally if total > 500
     const keys = [

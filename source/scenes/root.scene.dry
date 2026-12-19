@@ -30,11 +30,11 @@ Q.weeks = 0;
 Q.month_actions = 0;
 Q.tariffs = -1;
 
-Q.dnvp_agr_str = 150;
-Q.dnvp_cn_str = 200;
-Q.dnvp_cs_str = 50;
+Q.dnvp_agr_str = 100;
+Q.dnvp_cn_str = 250;
+Q.dnvp_cs_str = 70;
 Q.dnvp_hug_str = 50;
-Q.dnvp_yc_str = 50;
+Q.dnvp_yc_str = 20;
 
 // Market was open prior. Maybe german right can raise tariffs a bit?
 
