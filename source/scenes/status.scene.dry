@@ -466,12 +466,13 @@ on-arrival: {!
 function dnvpFactionChart() {
     // Ordered moderate -> radical. x = position on the spectrum (0 to 1). Reorder/tweak freely.
     var F = [
-        { k: 'dnvp_cs_str',  name: 'Christian-Social',      short: 'Chr.-Social', color: '#4A90C2', x: 0.08 },
-        { k: 'dnvp_yc_str',  name: 'Young Conservative',    short: 'Young Cons.', color: '#7FB069', x: 0.28 },
-        { k: 'dnvp_cn_str',  name: 'Conservative-National', short: 'Cons.-Nat.',  color: '#6B5B95', x: 0.50 },
-        { k: 'dnvp_agr_str', name: 'Agrarian',              short: 'Agrarian',    color: '#C9A227', x: 0.72 },
-        { k: 'dnvp_hug_str', name: 'Hugenberg radicals',    short: 'Hugenberg',   color: '#8B1A1A', x: 0.92 }
+        { k: 'dnvp_cs_str',  name: 'Christian-Social',      short: 'Chr.-Social', color: '#9c6597', x: 0.08 },
+        { k: 'dnvp_yc_str',  name: 'Young Conservative',    short: 'Young Cons.', color: '#26b7ff', x: 0.28 },
+        { k: 'dnvp_cn_str',  name: 'Conservative-National', short: 'Cons.-Nat.',  color: '#090043', x: 0.50 },
+        { k: 'dnvp_agr_str', name: 'Agrarian',              short: 'Agrarian',    color: '#005d06', x: 0.72 },
+        { k: 'dnvp_hug_str', name: 'Hugenberg radicals',    short: 'Hugenberg',   color: '#252525', x: 0.92 }
     ];
+
     var CAP = 500;                       // same cap as applyFactions()
     var det = (Q.deterministic_mode == 1);
     var GREY = '#bdbdbd';
@@ -510,7 +511,7 @@ function dnvpFactionChart() {
     // ---- B: ideology spectrum ----
     var W = 280, H = 118, pad = 24, ay = 50, R = 34, span = W - 2 * pad;
     var cgx = pad + span * cg;
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;" role="img" aria-label="DNVP factions from moderate to radical, bubble size shows strength">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Party factions from moderate to radical, bubble size shows strength">';
     svg += '<line x1="' + pad + '" y1="' + ay + '" x2="' + (W - pad) + '" y2="' + ay + '" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>';
     for (i = 0; i < F.length; i++) {
         f = F[i];
@@ -519,7 +520,7 @@ function dnvpFactionChart() {
         svg += '<circle cx="' + cx.toFixed(1) + '" cy="' + ay + '" r="' + r.toFixed(1) + '" fill="' + f.color + '" fill-opacity="0.85"><title>' + f.name + (det ? ': ' + Math.round(f.v) : '') + '</title></circle>';
         svg += '<text x="' + cx.toFixed(1) + '" y="' + (ay + R + 14) + '" text-anchor="middle" font-size="9" fill="currentColor">' + f.short + '</text>';
     }
-    svg += '<path d="M' + (cgx - 4).toFixed(1) + ' 3 L' + (cgx + 4).toFixed(1) + ' 3 L' + cgx.toFixed(1) + ' 10 Z" fill="currentColor"><title>Party centre of gravity</title></path>';
+    svg += '<polygon points="' + (cgx - 4).toFixed(1) + ',3 ' + (cgx + 4).toFixed(1) + ',3 ' + cgx.toFixed(1) + ',10" fill="currentColor"><title>Party centre of gravity</title></polygon>';
     svg += '<text x="' + pad + '" y="' + (H - 4) + '" font-size="8" fill="#888">&#9668; moderate</text>';
     svg += '<text x="' + (W - pad) + '" y="' + (H - 4) + '" text-anchor="end" font-size="8" fill="#888">radical &#9658;</text>';
     svg += '</svg>';
@@ -547,9 +548,7 @@ function dnvpFactionChart() {
     }
     rows += '</div>';
 
-    var note = '<div style="font-size:0.72em;color:#888;margin-top:4px;">Bubble size = strength. The marker above the axis is the party\'s centre of gravity. Arrows = change since last month.</div>';
-
-    return '<div class="dnvp-factions" style="margin:6px 0 12px;">' + svg + bar + rows + note + '</div>';
+    return '<div class="dnvp-factions" style="margin:6px 0 12px;">' + svg + bar + rows + '</div>';
 }
 
 var dv = Q.dnvp_votes;
@@ -560,15 +559,20 @@ if (dv === undefined || dv > 1) {
 }
 
 !}
+on-display: {!
+
+var dnvpEl = document.getElementById('dnvp-factions');
+if (dnvpEl) dnvpEl.innerHTML = Q.dnvp_factions_html || '';
+
+!}
 
 <hr>
 = DNVP Factions
 <hr>
 
-[? if dnvp_factions_html: [+ dnvp_factions_html +] ?]
+{!<div id="dnvp-factions"></div>!}
 
 [? if not dnvp_factions_html: No factional data available. ?]
-
 
 
 
