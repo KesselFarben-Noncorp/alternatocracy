@@ -865,6 +865,40 @@ window.renderHistoryMini = function() {
 
 window.renderReichstagMini && window.renderReichstagMini('reichstag-mini', 'party-color-bar-mini');
 window.renderHistoryMini && window.renderHistoryMini();
+
+// ---- Class breakdown tabs ----
+(function() {
+    var el = document.getElementById('class-breakdown');
+    var panels = window.classPanels, tabs = window.classTabs;
+    if (!el || !panels || !tabs) return;
+    var sel = Q.class_view_sel;
+    if (!panels[sel]) sel = 'overview';
+
+    function draw() {
+        var bar = '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px;">';
+        tabs.forEach(function(t) {
+            var on = (t.id === sel);
+            bar += '<button type="button" data-tab="' + t.id + '" style="cursor:pointer;padding:3px 8px;font-size:0.85em;' +
+                   'border-radius:3px;color:inherit;border:1px solid #888;' +
+                   'background:' + (on ? 'rgba(136,136,136,0.35)' : 'transparent') + ';' +
+                   (on ? 'font-weight:bold;' : '') + '">' + t.label + '</button>';
+        });
+        bar += '</div>';
+        el.innerHTML = bar + '<div>' + panels[sel] + '</div>';
+
+        var btns = el.querySelectorAll('button[data-tab]');
+        for (var i = 0; i < btns.length; i++) {
+            btns[i].addEventListener('click', function(ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                sel = this.getAttribute('data-tab');
+                Q.class_view_sel = sel;
+                draw();
+            });
+        }
+    }
+    draw();
+})();
 !}
 on-arrival: {!
 
@@ -926,56 +960,107 @@ function breakdownFor(id) {
     return out;
 }
 
-function buildClassSection(groupList) {
-    var out = "";
-    for (var g = 0; g < groupList.length; g++) {
-        var group = groupList[g];
-        var breakdown = breakdownFor(group);
-        Q[group + '_breakdown'] = breakdown;
+// ============================================================================
+// CLASS BREAKDOWN
+// ============================================================================
+var MIN_SHARE = 1;   // parties at or below this % in every column are hidden (as before)
+var C_UP = '#4caf50', C_DOWN = '#e53935', C_FLAT = '#888';
 
-        var head = (group === 'unemployed')
-            ? group + " (" + r1(Q.unemployed) + "% of the workforce)"
-            : group + " (" + r1(Q[group]) + "% of the population)";
-        out += head + ":<br>" + breakdown + "<br>";
+function nice(id) {
+    return String(id).replace(/_/g, ' ').replace(/^./, function(ch) { return ch.toUpperCase(); });
+}
+function grey(txt) { return '<span style="color:' + C_FLAT + '">' + txt + '</span>'; }
 
-        var subs = Q.subclasses && Q.subclasses[group];
-        if (subs) {
-            for (var s = 0; s < subs.length; s++) {
-                var sub = subs[s];
-                var pop = (group === 'middle') ? Q[sub.id] : Q[group] * sub.share;
-                var sb = breakdownFor(sub.id);
-                Q[sub.id + '_breakdown'] = sb;
-                out += "<b>" + sub.id + "</b> (" + r1(pop) + "%):<br>" + sb + "<br>";
+// cols: [{id, label, sub}] -> table, rows = parties (biggest nationally first)
+function tableHtml(cols) {
+    var seen = {}, plist = [];
+    cols.forEach(function(c) {
+        Q.parties.forEach(function(p) {
+            var v = Q[c.id + '_' + p + '_display'];
+            if (v !== undefined && v > MIN_SHARE && !seen[p]) { seen[p] = 1; plist.push(p); }
+        });
+    });
+    plist.sort(function(a, b) { return (Q[b + '_votes'] || 0) - (Q[a + '_votes'] || 0); });
+
+    var line = 'border-bottom:1px solid ' + C_FLAT + ';';
+    var h = '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.82em;width:100%;">';
+    h += '<tr><th style="text-align:left;padding:2px 5px;vertical-align:bottom;' + line + '">Party</th>';
+    cols.forEach(function(c) {
+        h += '<th style="text-align:right;padding:2px 5px;vertical-align:bottom;' + line + '">' + c.label +
+             (c.sub ? '<br><span style="font-weight:normal;font-size:0.85em;color:' + C_FLAT + ';">' + c.sub + '</span>' : '') + '</th>';
+    });
+    h += '</tr>';
+
+    plist.forEach(function(p) {
+        h += '<tr style="border-bottom:1px solid rgba(136,136,136,0.25);"><td style="padding:2px 5px;white-space:nowrap;">' + Q.party_labels[p] + '</td>';
+        cols.forEach(function(c) {
+            var v = Q[c.id + '_' + p + '_display'];
+            var ch = Q[c.id + '_' + p + '_change'] || 0;
+            if (v === undefined || v <= MIN_SHARE) {
+                h += '<td style="text-align:right;padding:2px 5px;">' + grey('–') + '</td>';
+            } else {
+                var d = ch > 0 ? '<span style="color:' + C_UP + '">+' + ch + '</span>'
+                      : ch < 0 ? '<span style="color:' + C_DOWN + '">' + ch + '</span>'
+                      : grey('±0');
+                h += '<td style="text-align:right;padding:2px 5px;white-space:nowrap;">' + v + '%<br><span style="font-size:0.85em;">' + d + '</span></td>';
             }
-        }
-        out += "<br>";
-    }
-    return out;
+        });
+        h += '</tr>';
+    });
+    return h + '</table></div>';
 }
 
-function buildUnemployedSection() {
-    var out = "unemployed (" + r1(Q.unemployed) + "% of the workforce):<br>" + breakdownFor('unemployed') + "<br>";
-    out += "<b>Who the unemployed are</b> (share of all unemployed):<br>";
-    for (var c of Q.classes) {
-        var subs = Q.subclasses[c];
-        if (!subs) { out += "- " + c + ": " + Q[c + '_unemp_share'] + "%<br>"; continue; }
-        out += "- " + c + ": " + Q[c + '_unemp_share'] + "%<br>";
-        for (var s of subs) {
-            out += "&nbsp;&nbsp;- " + s.id + ": " + Q[s.id + '_unemp_share'] + "% (" + Q[s.id + '_unemp_pct'] + "% of the group)<br>";
-        }
-    }
-    out += "<br>";
+function note(txt) { return '<div style="font-size:0.82em;color:' + C_FLAT + ';margin:6px 0;">' + txt + '</div>'; }
 
-    // How each group's unemployed vote (independent subclasses)
-    for (var u of Q.unemployed_subclasses) {
-        var ub = breakdownFor(u.id);
-        Q[u.id + '_breakdown'] = ub;
-        out += "<b>" + u.id + "</b> (" + Q[u.leaf + '_unemp_share'] + "% of the unemployed):<br>" + ub + "<br>";
-    }
-    return out + "<br>";
+// ---- groups + subgroups ----
+var groups_ = [];
+Q.classes.forEach(function(c) {
+    var subs = [], raw = Q.subclasses && Q.subclasses[c];
+    if (raw) raw.forEach(function(s) {
+        subs.push({ id: s.id, label: nice(s.id), sub: r1(c === 'middle' ? Q[s.id] : Q[c] * s.share) + '% of pop.' });
+    });
+    groups_.push({ id: c, label: nice(c), sub: r1(Q[c]) + '% of pop.', subs: subs });
+});
+var usubs_ = [];
+Q.unemployed_subclasses.forEach(function(u) {
+    usubs_.push({ id: u.id, label: nice(u.leaf), sub: Q[u.leaf + '_unemp_share'] + '% of unemployed' });
+});
+groups_.push({ id: 'unemployed', label: 'Unemployed', sub: r1(Q.unemployed) + '% of workforce', subs: usubs_, unemployed: true });
+
+groups_.forEach(function(g) {
+    Q[g.id + '_breakdown'] = breakdownFor(g.id);
+    g.subs.forEach(function(s) { Q[s.id + '_breakdown'] = breakdownFor(s.id); });
+});
+
+// who the unemployed are (share of all unemployed, and how many of each group are out of work)
+function unemployedMakeup() {
+    var h = '<div style="font-size:0.85em;margin-top:10px;"><b>Who the unemployed are</b> ' + grey('(share of all unemployed, % of the group out of work)') + '<br>';
+    Q.classes.forEach(function(c) {
+        h += nice(c) + ': ' + Q[c + '_unemp_share'] + '% ' + grey('(' + Q[c + '_unemp_pct'] + '%)') + '<br>';
+        var subs = Q.subclasses && Q.subclasses[c];
+        if (subs) subs.forEach(function(s) {
+            h += '<span style="margin-left:12px;">' + nice(s.id) + ': ' + Q[s.id + '_unemp_share'] + '% ' + grey('(' + Q[s.id + '_unemp_pct'] + '%)') + '</span><br>';
+        });
+    });
+    return h + '</div>';
 }
 
-Q.classes_breakdown_display = buildClassSection(Q.classes) + buildUnemployedSection();
+// ---- panels ----
+var panels_ = {}, tabs_ = [];
+
+tabs_.push({ id: 'overview', label: 'Overview' });
+panels_.overview = tableHtml(groups_.map(function(g) { return { id: g.id, label: g.label, sub: g.sub }; })) +
+                   note('Click a tab above to see a group split into its subgroups.');
+
+groups_.forEach(function(g) {
+    tabs_.push({ id: g.id, label: g.label });
+    var cols = [{ id: g.id, label: 'Overall', sub: g.sub }].concat(g.subs);
+    panels_[g.id] = tableHtml(cols) + (g.unemployed ? unemployedMakeup() : '');
+});
+
+window.classPanels = panels_;
+window.classTabs = tabs_;
+Q.classes_breakdown_display = panels_.overview;
 
 !}
 
@@ -1020,7 +1105,7 @@ Q.classes_breakdown_display = buildClassSection(Q.classes) + buildUnemployedSect
 
 **Detailed results for each demographic**
 
-[+ classes_breakdown_display +]
+{!<div id="class-breakdown"></div>!}
 
 <hr>
 

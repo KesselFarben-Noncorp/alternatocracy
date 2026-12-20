@@ -194,6 +194,28 @@ function calcSeverity(Q) {
 
 
 
+// Every voter bloc that has per-party shares (classes, subclasses, unemployed blocs)
+function blocIds() {
+    var ids = Q.classes.slice();
+    ids.push('unemployed');
+    for (var l of leafList()) {
+        ids.push(l.id);
+        ids.push(l.id + '_unemployed');
+    }
+    return ids.filter(function (id, i) { return ids.indexOf(id) === i; });
+}
+
+// Remember last turn's shares
+function snapshotBlocPrev() {
+    var ids = blocIds();
+    for (var b of ids) {
+        for (var party of Q.parties) {
+            var v = Q[b + '_' + party + '_normalized'];
+            if (v !== undefined) Q[b + '_' + party + '_prev_norm'] = v;
+        }
+    }
+}
+
 function leafList() {
     var out = [], mid = Q.old_middle + Q.new_middle;
     for (var c of Q.classes) {
@@ -1321,6 +1343,7 @@ if (Q.month_actions >= 1) {
     for (var party of Q.parties) {
         Q[party + '_prev_votes'] = (Q[party + '_normalized'] || 0) * 100;
     }
+    snapshotBlocPrev();
 
 
     advanceDate();
@@ -1401,6 +1424,18 @@ for (var c of Q.classes) {
         share = emp > 0 ? share / emp : 0;
         Q[c + '_' + party + '_normalized'] = share;
         Q[c + '_' + party + '_display'] = Math.round(decimal_factor * share) / decimal_factor;
+    }
+}
+
+// Change since last turn per bloc (same rounding as the national change below)
+for (var b of blocIds()) {
+    for (var party of Q.parties) {
+        var cur = Q[b + '_' + party + '_normalized'];
+        if (cur === undefined) continue;
+        var prevShare = Q[b + '_' + party + '_prev_norm'];
+        var bchange = (prevShare === undefined) ? 0 : Math.round(decimal_factor * (cur - prevShare)) / decimal_factor;
+        if (bchange === 0) bchange = 0; // normalizes -0
+        Q[b + '_' + party + '_change'] = bchange;
     }
 }
 
