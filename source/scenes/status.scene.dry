@@ -1038,15 +1038,25 @@ groups_.forEach(function(g) {
 
 // who the unemployed are (share of all unemployed, and how many of each group are out of work)
 function unemployedMakeup() {
-    var h = '<div style="font-size:0.85em;margin-top:10px;"><b>Who the unemployed are</b> ' + grey('(share of all unemployed, % of the group out of work)') + '<br>';
+    var cell = 'padding:2px 6px;text-align:right;white-space:nowrap;';
+    var line = 'border-bottom:1px solid ' + C_FLAT + ';';
+    var h = '<div style="margin-top:12px;"><b>Who the unemployed are</b></div>';
+    h += '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.82em;min-width:100%;width:max-content;">';
+    h += '<tr><th style="text-align:left;padding:2px 6px;' + line + '">Group</th>' +
+         '<th style="' + cell + line + '">Share of all unemployed</th>' +
+         '<th style="' + cell + line + '">% of the group out of work</th></tr>';
     Q.classes.forEach(function(c) {
-        h += nice(c) + ': ' + Q[c + '_unemp_share'] + '% ' + grey('(' + Q[c + '_unemp_pct'] + '%)') + '<br>';
+        h += '<tr style="border-bottom:1px solid rgba(136,136,136,0.25);"><td style="padding:2px 6px;"><b>' + nice(c) + '</b></td>' +
+             '<td style="' + cell + '"><b>' + Q[c + '_unemp_share'] + '%</b></td>' +
+             '<td style="' + cell + '"><b>' + Q[c + '_unemp_pct'] + '%</b></td></tr>';
         var subs = Q.subclasses && Q.subclasses[c];
         if (subs) subs.forEach(function(s) {
-            h += '<span style="margin-left:12px;">' + nice(s.id) + ': ' + Q[s.id + '_unemp_share'] + '% ' + grey('(' + Q[s.id + '_unemp_pct'] + '%)') + '</span><br>';
+            h += '<tr style="border-bottom:1px solid rgba(136,136,136,0.25);"><td style="padding:2px 6px 2px 16px;">' + nice(s.id) + '</td>' +
+                 '<td style="' + cell + '">' + Q[s.id + '_unemp_share'] + '%</td>' +
+                 '<td style="' + cell + '">' + Q[s.id + '_unemp_pct'] + '%</td></tr>';
         });
     });
-    return h + '</div>';
+    return h + '</table></div>';
 }
 
 // ---- panels ----
@@ -1065,13 +1075,12 @@ function sameAs(a, b) {
 
 groups_.forEach(function(g) {
     tabs_.push({ id: g.id, label: g.label });
-    var shown = [], same = [];
-    g.subs.forEach(function(s) { (sameAs(s.id, g.id) ? same : shown).push(s); });
-    var cols = [{ id: g.id, label: 'Overall', sub: g.sub }].concat(shown);
+    var cols = [{ id: g.id, label: 'Overall', sub: g.sub }].concat(g.subs);
     var html = tableHtml(cols);
     if (g.subs.length) {
-        html += note((g.unemployed ? 'Column subtitles: share of all unemployed. ' : 'Column subtitles: share of the population. ') +
-                     (same.length ? 'Vote exactly like Overall (hidden): ' + same.map(function(s) { return s.label; }).join(', ') + '.' : ''));
+        var same = g.subs.filter(function(s) { return sameAs(s.id, g.id); });
+        html += note((g.unemployed ? 'Column subtitles: share of all unemployed.' : 'Column subtitles: share of the population.') +
+                     (same.length ? ' Currently identical to Overall: ' + same.map(function(s) { return s.label; }).join(', ') + '.' : ''));
     }
     panels_[g.id] = html + (g.unemployed ? unemployedMakeup() : '');
 });
