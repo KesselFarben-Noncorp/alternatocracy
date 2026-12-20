@@ -2941,6 +2941,42 @@ if (Q.capital_strike_progress >= cap.strike || Q.budget <= -5) {
     Q.business_confidence_met = 1;
 }
 
+// ============================================================================
+// AUTOMATIC PLAN ADOPTION (run every time, independent of the month)
+// ============================================================================
+
+if (Q.economic_plan == 0 && Q.black_thursday_seen == 1) {
+    if (Q.nationalization_support >= 10) {
+        Q.left_strength += 10;
+        Q.left_dissent -= 10;
+        Q.reformist_dissent += 10;
+        Q.neorevisionist_dissent += 8;
+        Q.labor_dissent += 6;
+        Q.nationalization_adopted = 1;
+        Q.coup_progress += 1;
+        Q.economic_plan = 3;
+        Q.kpd_relation += 5 * (1 - Q.dissent);
+    } else if ((Q.uk_socialism >= 1 || Q.year >= 1931) && Q.wtb_support >= 10) {
+        Q.wtb_adopted = 1;
+        Q.labor_dissent -= 15;
+        Q.reformist_dissent -= 10;
+        Q.labor_strength += 10;
+        Q.center_strength -= 10;
+        Q.center_dissent += 20;
+        Q.left_dissent += 5;
+        Q.economic_plan = 1;
+    } else if (Q.moderate_plan_support >= 5) {
+        Q.reformist_strength += 10;
+        Q.reformist_dissent -= 10;
+        Q.left_dissent += 8;
+        Q.labor_dissent += 6;
+        Q.moderate_plan_adopted = 1;
+        Q.economic_plan = 2;
+        if (Q.unemployed > 15) Q.coalition_dissent -= 1;
+        Q.z_relation += 5;
+    }
+}
+
 // CAPPERS
 
 if (Q.left_split)          Q.left_strength = Math.min(Q.left_strength, 10);
