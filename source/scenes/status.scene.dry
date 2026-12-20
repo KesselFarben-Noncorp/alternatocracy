@@ -961,7 +961,9 @@ function breakdownFor(id) {
 }
 
 // ============================================================================
-// CLASS BREAKDOWN
+// CLASS BREAKDOWN: one tab per group, each tab = one table with every party.
+// Columns = the group overall + its subgroups, so nothing is cut off.
+// The tabs are drawn in on-display (see renderClassTabs).
 // ============================================================================
 var MIN_SHARE = 1;   // parties at or below this % in every column are hidden (as before)
 var C_UP = '#4caf50', C_DOWN = '#e53935', C_FLAT = '#888';
@@ -983,10 +985,11 @@ function tableHtml(cols) {
     plist.sort(function(a, b) { return (Q[b + '_votes'] || 0) - (Q[a + '_votes'] || 0); });
 
     var line = 'border-bottom:1px solid ' + C_FLAT + ';';
-    var h = '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.82em;width:100%;">';
-    h += '<tr><th style="text-align:left;padding:2px 5px;vertical-align:bottom;' + line + '">Party</th>';
+    var nb = 'word-break:keep-all;overflow-wrap:normal;hyphens:none;';
+    var h = '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.82em;min-width:100%;width:max-content;' + nb + '">';
+    h += '<tr><th style="text-align:left;padding:2px 6px;vertical-align:bottom;white-space:nowrap;' + line + '">Party</th>';
     cols.forEach(function(c) {
-        h += '<th style="text-align:right;padding:2px 5px;vertical-align:bottom;' + line + '">' + c.label +
+        h += '<th style="text-align:right;padding:2px 6px;min-width:58px;vertical-align:bottom;' + nb + line + '">' + c.label +
              (c.sub ? '<br><span style="font-weight:normal;font-size:0.85em;color:' + C_FLAT + ';">' + c.sub + '</span>' : '') + '</th>';
     });
     h += '</tr>';
@@ -997,12 +1000,12 @@ function tableHtml(cols) {
             var v = Q[c.id + '_' + p + '_display'];
             var ch = Q[c.id + '_' + p + '_change'] || 0;
             if (v === undefined || v <= MIN_SHARE) {
-                h += '<td style="text-align:right;padding:2px 5px;">' + grey('–') + '</td>';
+                h += '<td style="text-align:right;padding:2px 6px;">' + grey('–') + '</td>';
             } else {
                 var d = ch > 0 ? '<span style="color:' + C_UP + '">+' + ch + '</span>'
                       : ch < 0 ? '<span style="color:' + C_DOWN + '">' + ch + '</span>'
                       : grey('±0');
-                h += '<td style="text-align:right;padding:2px 5px;white-space:nowrap;">' + v + '%<br><span style="font-size:0.85em;">' + d + '</span></td>';
+                h += '<td style="text-align:right;padding:2px 6px;white-space:nowrap;">' + v + '%<br><span style="font-size:0.85em;">' + d + '</span></td>';
             }
         });
         h += '</tr>';
@@ -1017,16 +1020,17 @@ var groups_ = [];
 Q.classes.forEach(function(c) {
     var subs = [], raw = Q.subclasses && Q.subclasses[c];
     if (raw) raw.forEach(function(s) {
-        subs.push({ id: s.id, label: nice(s.id), sub: r1(c === 'middle' ? Q[s.id] : Q[c] * s.share) + '% of pop.' });
+        subs.push({ id: s.id, label: nice(s.id), sub: r1(c === 'middle' ? Q[s.id] : Q[c] * s.share) + '%' });
     });
     groups_.push({ id: c, label: nice(c), sub: r1(Q[c]) + '% of pop.', subs: subs });
 });
 var usubs_ = [];
 Q.unemployed_subclasses.forEach(function(u) {
-    usubs_.push({ id: u.id, label: nice(u.leaf), sub: Q[u.leaf + '_unemp_share'] + '% of unemployed' });
+    usubs_.push({ id: u.id, label: nice(u.leaf), sub: Q[u.leaf + '_unemp_share'] + '%' });
 });
 groups_.push({ id: 'unemployed', label: 'Unemployed', sub: r1(Q.unemployed) + '% of workforce', subs: usubs_, unemployed: true });
 
+// keep the old per-group <id>_breakdown strings in case another scene reads them
 groups_.forEach(function(g) {
     Q[g.id + '_breakdown'] = breakdownFor(g.id);
     g.subs.forEach(function(s) { Q[s.id + '_breakdown'] = breakdownFor(s.id); });
@@ -1052,10 +1056,24 @@ tabs_.push({ id: 'overview', label: 'Overview' });
 panels_.overview = tableHtml(groups_.map(function(g) { return { id: g.id, label: g.label, sub: g.sub }; })) +
                    note('Click a tab above to see a group split into its subgroups.');
 
+function sameAs(a, b) {
+    return Q.parties.every(function(p) {
+        return Q[a + '_' + p + '_display'] === Q[b + '_' + p + '_display'] &&
+               (Q[a + '_' + p + '_change'] || 0) === (Q[b + '_' + p + '_change'] || 0);
+    });
+}
+
 groups_.forEach(function(g) {
     tabs_.push({ id: g.id, label: g.label });
-    var cols = [{ id: g.id, label: 'Overall', sub: g.sub }].concat(g.subs);
-    panels_[g.id] = tableHtml(cols) + (g.unemployed ? unemployedMakeup() : '');
+    var shown = [], same = [];
+    g.subs.forEach(function(s) { (sameAs(s.id, g.id) ? same : shown).push(s); });
+    var cols = [{ id: g.id, label: 'Overall', sub: g.sub }].concat(shown);
+    var html = tableHtml(cols);
+    if (g.subs.length) {
+        html += note((g.unemployed ? 'Column subtitles: share of all unemployed. ' : 'Column subtitles: share of the population. ') +
+                     (same.length ? 'Vote exactly like Overall (hidden): ' + same.map(function(s) { return s.label; }).join(', ') + '.' : ''));
+    }
+    panels_[g.id] = html + (g.unemployed ? unemployedMakeup() : '');
 });
 
 window.classPanels = panels_;
