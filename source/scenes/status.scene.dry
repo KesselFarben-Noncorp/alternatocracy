@@ -1038,20 +1038,24 @@ groups_.forEach(function(g) {
 
 // who the unemployed are (share of all unemployed, and how many of each group are out of work)
 function unemployedMakeup() {
-    var cell = 'padding:2px 6px;text-align:right;white-space:nowrap;';
+    var NAME_W = 120;   // <- width in px of the left "Group" column; raise or lower it to taste
+    var nb   = 'word-break:keep-all;overflow-wrap:normal;hyphens:none;';
+    var cell = 'padding:2px 6px;text-align:right;white-space:nowrap;' + nb;
     var line = 'border-bottom:1px solid ' + C_FLAT + ';';
+    var name = 'padding:2px 6px;text-align:left;white-space:nowrap;min-width:' + NAME_W + 'px;' + nb;
+    var row  = '<tr style="border-bottom:1px solid rgba(136,136,136,0.25);">';
     var h = '<div style="margin-top:12px;"><b>Who the unemployed are</b></div>';
-    h += '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.82em;min-width:100%;width:max-content;">';
-    h += '<tr><th style="text-align:left;padding:2px 6px;' + line + '">Group</th>' +
-         '<th style="' + cell + line + '">Share of all unemployed</th>' +
-         '<th style="' + cell + line + '">% of the group out of work</th></tr>';
+    h += '<div style="overflow-x:auto;"><table style="border-collapse:collapse;font-size:0.82em;min-width:100%;width:max-content;' + nb + '">';
+    h += '<tr><th style="' + name + line + '">Group</th>' +
+         '<th style="' + cell + line + '">Share of unemployed</th>' +
+         '<th style="' + cell + line + '">% of group jobless</th></tr>';
     Q.classes.forEach(function(c) {
-        h += '<tr style="border-bottom:1px solid rgba(136,136,136,0.25);"><td style="padding:2px 6px;"><b>' + nice(c) + '</b></td>' +
+        h += row + '<td style="' + name + '"><b>' + nice(c) + '</b></td>' +
              '<td style="' + cell + '"><b>' + Q[c + '_unemp_share'] + '%</b></td>' +
              '<td style="' + cell + '"><b>' + Q[c + '_unemp_pct'] + '%</b></td></tr>';
         var subs = Q.subclasses && Q.subclasses[c];
         if (subs) subs.forEach(function(s) {
-            h += '<tr style="border-bottom:1px solid rgba(136,136,136,0.25);"><td style="padding:2px 6px 2px 16px;">' + nice(s.id) + '</td>' +
+            h += row + '<td style="' + name + 'padding-left:16px;">' + nice(s.id) + '</td>' +
                  '<td style="' + cell + '">' + Q[s.id + '_unemp_share'] + '%</td>' +
                  '<td style="' + cell + '">' + Q[s.id + '_unemp_pct'] + '%</td></tr>';
         });
