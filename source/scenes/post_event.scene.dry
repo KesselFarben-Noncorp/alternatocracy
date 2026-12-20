@@ -2941,10 +2941,6 @@ if (Q.capital_strike_progress >= cap.strike || Q.budget <= -5) {
     Q.business_confidence_met = 1;
 }
 
-// ============================================================================
-// AUTOMATIC PLAN ADOPTION (run every time, independent of the month)
-// ============================================================================
-
 if (Q.economic_plan == 0 && Q.black_thursday_seen == 1) {
     if (Q.nationalization_support >= 10) {
         Q.left_strength += 10;
