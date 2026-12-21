@@ -20,15 +20,56 @@ Campaigning rate: [+ campaign_rate +]
   <button onclick="change_var('campaign_rate', 0.5, 0, 5); window.dendryUI.dendryEngine.goToScene('campaigning');">+</button>
 </div> !}
 
-- @leaflet: Spread the leafleats across the streets of the Reich.
-- @workers: The urban working class, our traditional support base.
-- @new_middle: The "new middle class" of government employees and white-collar workers.
-- @old_middle: The "old middle class" of small independent businessmen and artisans.
-- @rural: Rural workers and small farmers, who have felt neglected by us in the past.
+- @leaflet: Spread the leaflets across the streets of the Reich.
+- @workers_category: The urban working class, our traditional support base.
+- @middle_category: The middle classes of white-collar workers, civil servants and small businessmen.
+- @rural_category: Rural workers and small farmers, who have felt neglected by us in the past.
 - @unemployed: The unemployed.
 - @catholics: Catholics, who typically support the Center Party.
 - @return: We either don't want to or cannot campaign right now.
 - @easy_discard
+
+@workers_category
+title: Campaigning: Workers
+view-if: not spd_neorevisionist
+
+= Campaigning: Workers
+
+Campaigning rate: [+ campaign_rate +]
+
+Should we address the working class as a whole, or concentrate on one part of it?
+
+- @workers: The urban working class, our traditional support base.
+- @workers_youth: Young workers and apprentices.
+- @workers_prime: Prime-age industrial workers.
+- @workers_pensioners: Pensioners and invalids.
+- @campaigning: Back.
+
+@middle_category
+title: Campaigning: The Middle Classes
+view-if: not spd_left
+
+= Campaigning: The Middle Classes
+
+Campaigning rate: [+ campaign_rate +]
+
+- @new_middle: The "new middle class" of government employees and white-collar workers.
+- @old_middle: The "old middle class" of small independent businessmen and artisans.
+- @campaigning: Back.
+
+@rural_category
+title: Campaigning: Rural
+view-if: not spd_left and not spd_labor
+
+= Campaigning: Rural
+
+Campaigning rate: [+ campaign_rate +]
+
+- @rural: Rural workers and small farmers, who have felt neglected by us in the past.
+- @rural_farmers: Smallholding farmers.
+- @rural_landowners: The large landowners.
+- @rural_agri: Agricultural laborers.
+- @campaigning: Back.
 
 @leaflet
 subtitle: Free, however, what is to be expected from bare minimum?
@@ -43,7 +84,7 @@ view-if: not spd_neorevisionist
 subtitle: -[+ campaign_rate +] resources. This will slightly strengthen left and labor.
 choose-if: resources >= campaign_rate
 unavailable-subtitle: Not enough resources.
-on-arrival: workers_spd += 4*(1-dissent)*campaign_rate; workers_spd -= 1 if unemployed >= 15; workers_spd -= 1 if unemployed >= 25; workers_spd += 4*(1-dissent) if wtb_adopted = 1; resources -= campaign_rate; workers_spd += 2*(1-dissent) if nationalization_progress >= 1; workers_spd -= 2 if spd_reformist or peoples_party; labor_strength += 2; left_strength += 3; {!
+on-arrival: workers_spd += 3*(1-dissent)*campaign_rate; workers_spd -= 1 if unemployed >= 15; workers_spd -= 1 if unemployed >= 25; workers_spd += 4*(1-dissent) if wtb_adopted = 1; resources -= campaign_rate; workers_spd += 2*(1-dissent) if nationalization_progress >= 1; workers_spd -= 2 if spd_reformist or peoples_party; labor_strength += 2; left_strength += 3; {!
 document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
 !}
 
@@ -51,12 +92,45 @@ We have increased our campaigning among the workers. [? if unemployed >= 15: The
 
 [? if peoples_party: Unfortunately, our conversion to **Volkspartei** has alienated much of the workers to consider intensive campaigning amongst them. ?] [? if spd_reformist: Our shift to the right does not bode well with our proletarian base. ?]
 
+@workers_youth
+view-if: not spd_neorevisionist
+subtitle: -[+ campaign_rate +] resources. This will slightly strengthen left and labor.
+choose-if: resources >= campaign_rate
+unavailable-subtitle: Not enough resources.
+on-arrival: workers_youth_spd += 6*(1-dissent)*campaign_rate; workers_youth_spd -= 1.5 if unemployed >= 15; workers_youth_spd -= 1.5 if unemployed >= 25; workers_youth_spd += 6*(1-dissent) if wtb_adopted = 1; workers_youth_spd += 3*(1-dissent) if nationalization_progress >= 1; workers_youth_spd -= 3 if spd_reformist or peoples_party; workers_youth_spd -= 3 if youth_crisis >= 1; resources -= campaign_rate; labor_strength += 2; left_strength += 3; {!
+document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
+!}
+
+We have taken our campaign to the apprentices and young workers, in the factory yards and at the youth clubs. [? if youth_crisis >= 1: Our neglect of the younger generation makes them hard to win over. ?] [? if unemployed >= 15: Joblessness hits the young hardest, and many are deaf to our appeals. ?]
+
+@workers_prime
+view-if: not spd_neorevisionist
+subtitle: -[+ campaign_rate +] resources. This will slightly strengthen left and labor.
+choose-if: resources >= campaign_rate
+unavailable-subtitle: Not enough resources.
+on-arrival: workers_prime_spd += 6*(1-dissent)*campaign_rate; workers_prime_spd -= 1.5 if unemployed >= 15; workers_prime_spd -= 1.5 if unemployed >= 25; workers_prime_spd += 6*(1-dissent) if wtb_adopted = 1; workers_prime_spd += 3*(1-dissent) if nationalization_progress >= 1; workers_prime_spd -= 3 if spd_reformist or peoples_party; resources -= campaign_rate; labor_strength += 2; left_strength += 3; {!
+document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
+!}
+
+We have concentrated our campaign on the established industrial workforce, the backbone of the party and the unions. [? if wtb_adopted = 1: The WTB plan gives us a new rallying point among them. ?]
+
+@workers_pensioners
+view-if: not spd_neorevisionist
+subtitle: -[+ campaign_rate +] resources. This will slightly strengthen left and labor.
+choose-if: resources >= campaign_rate
+unavailable-subtitle: Not enough resources.
+on-arrival: workers_pensioners_spd += 6*(1-dissent)*campaign_rate; workers_pensioners_spd += 3*(1-dissent) if welfare >= 2; workers_pensioners_spd -= 3 if welfare < 0; workers_pensioners_spd -= 3 if spd_reformist or peoples_party; resources -= campaign_rate; labor_strength += 2; left_strength += 3; {!
+document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
+!}
+
+We have campaigned among the pensioners and invalids, who remember who fought for social insurance. [? if welfare < 0: Welfare cuts critically endangered their status and they blame us for not standing on this matter. ?] [? if welfare >= 2: Our welfare record speaks for itself. ?]
+
 @new_middle
 subtitle: -[+ campaign_rate +] resources. This will slightly strengthen labor and reformists.
 view-if: not spd_left
 choose-if: resources >= campaign_rate
 unavailable-subtitle: Not enough resources.
-on-arrival: labor_strength += 2; reformist_strength += 2; new_middle_spd += 3*(1-dissent)*campaign_rate; new_middle_spd += 5 if new_middle_consciousness; new_middle_spd -= 2 if socialism <= 49 and peoples_party == 0 and new_middle_consciousness == 0; resources -= campaign_rate;  {!
+on-arrival: labor_strength += 2; reformist_strength += 2; new_middle_spd += 2*(1-dissent)*campaign_rate; new_middle_spd += 5 if new_middle_consciousness; new_middle_spd -= 2 if socialism <= 49 and peoples_party == 0 and new_middle_consciousness == 0; resources -= campaign_rate;  {!
 document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
 !}
 
@@ -67,7 +141,7 @@ view-if: not spd_left and not spd_centrist
 subtitle: -[+ campaign_rate +] resources. This will slightly strengthen reformists.
 choose-if: resources >= campaign_rate
 unavailable-subtitle: Not enough resources.
-on-arrival: reformist_strength += 2; old_middle_spd += 3*(1-dissent)*campaign_rate; resources -= campaign_rate; old_middle_spd -= 2 if nationalism >= 51 and peoples_party == 0; {!
+on-arrival: reformist_strength += 2; old_middle_spd += 2*(1-dissent)*campaign_rate; resources -= campaign_rate; old_middle_spd -= 2 if nationalism >= 51 and peoples_party == 0; {!
 document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
 !}
 
@@ -78,18 +152,51 @@ view-if: not spd_left and not spd_labor
 subtitle: -[+ campaign_rate +] resources. This will slightly strengthen reformists.
 choose-if: resources >= campaign_rate
 unavailable-subtitle: Not enough resources.
-on-arrival: reformist_strength += 2; rural_spd += 3*(1-dissent)*campaign_rate; rural_spd -= 2*(1-dissent) if peoples_party == 0; resources -= campaign_rate; rural_spd += 2*(1-dissent) if rural_policy >= 2; {!
+on-arrival: reformist_strength += 2; rural_spd += 2*(1-dissent)*campaign_rate; rural_spd -= 2*(1-dissent) if peoples_party == 0; resources -= campaign_rate; rural_spd += 2*(1-dissent) if rural_policy >= 2; {!
 document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
 !}
 
 We have increased our campaigning among farmers. [? if peoples_party == 0: We have not historically campaigned much among the farmers, and they do not trust us. ?][? if peoples_party > 0: As a people's party, we have an easier time increasing support among farmers than before. ?][? if rural_policy >= 2 : Our rural policies have made it easier for us to build support among farmers. ?]
+
+@rural_farmers
+view-if: not spd_left and not spd_labor
+subtitle: -[+ campaign_rate +] resources. This will slightly strengthen reformists.
+choose-if: resources >= campaign_rate
+unavailable-subtitle: Not enough resources.
+on-arrival: reformist_strength += 2; rural_farmers_spd += 4.5*(1-dissent)*campaign_rate; rural_farmers_spd -= 3*(1-dissent) if peoples_party == 0; rural_farmers_spd += 3*(1-dissent) if rural_policy >= 2; rural_farmers_spd += 3*(1-dissent) if agricultural_finance > 0; resources -= campaign_rate; {!
+document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
+!}
+
+We have campaigned among the smallholders in the villages and market towns. [? if peoples_party == 0: Farmers disdain the party of the cities. ?] [? if agricultural_finance > 0: Our agricultural fundings slightly benefit our image and stance amongst farmers. ?]
+
+@rural_landowners
+view-if: not spd_left and not spd_labor
+subtitle: -[+ campaign_rate +] resources. This will slightly strengthen reformists.
+choose-if: resources >= campaign_rate
+unavailable-subtitle: Not enough resources.
+on-arrival: reformist_strength += 2; rural_landowners_spd += 4.5*(1-dissent)*campaign_rate; rural_landowners_spd -= 6*(1-dissent) if peoples_party == 0; rural_landowners_spd -= 3*(1-dissent) if land_reform > 0; resources -= campaign_rate; {!
+document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
+!}
+
+We have sent speakers to the great estates. The Junkers receive our attempts coldly and question our sanity. [? if land_reform > 0: Our land reform has not helped matters whatsover. ?]
+
+@rural_agri
+view-if: not spd_left and not spd_labor
+subtitle: -[+ campaign_rate +] resources. This will slightly strengthen reformists.
+choose-if: resources >= campaign_rate
+unavailable-subtitle: Not enough resources.
+on-arrival: reformist_strength += 2; rural_agri_spd += 4.5*(1-dissent)*campaign_rate; rural_agri_spd -= 1.5*(1-dissent) if peoples_party == 0; rural_agri_spd += 3*(1-dissent) if land_reform > 0; rural_agri_spd += 3*(1-dissent) if rural_policy >= 2; resources -= campaign_rate; {!
+document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
+!}
+
+We have campaigned among the farmhands and estate laborers, who have the most to gain from a changed countryside. [? if land_reform > 0: Land reform has made us their natural saviors. ?]
 
 @unemployed
 view-if: not spd_reformist
 subtitle: -[+ campaign_rate +] resources. This will slightly strengthen left.
 choose-if: resources >= campaign_rate
 unavailable-subtitle: Not enough resources.
-on-arrival: left_strength += 2; unemployed_spd += 5*(1-dissent)*campaign_rate; resources -= campaign_rate; unemployed_spd -= 2 if welfare < 0; unemployed_spd += 3*(1-dissent) if wtb_adopted = 1; unemployed_spd += 2*(1-dissent) if welfare >= 2; {!
+on-arrival: left_strength += 2; unemployed_spd += 4*(1-dissent)*campaign_rate; resources -= campaign_rate; unemployed_spd -= 2 if welfare < 0; unemployed_spd += 3*(1-dissent) if wtb_adopted = 1; unemployed_spd += 2*(1-dissent) if welfare >= 2; {!
 document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
 !}
 
@@ -100,7 +207,7 @@ subtitle: -[+ campaign_rate +] resources
 choose-if: resources >= campaign_rate
 unavailable-subtitle: Not enough resources.
 view-if: peoples_party == 1
-on-arrival: catholics_spd += 4*(1-dissent)*campaign_rate; resources -= campaign_rate; {!
+on-arrival: catholics_spd += 3*(1-dissent)*campaign_rate; resources -= campaign_rate; {!
 document.querySelectorAll('.rate-buttons').forEach(function(el){ el.style.display = 'none'; });
 !}
 
