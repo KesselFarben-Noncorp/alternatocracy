@@ -934,10 +934,13 @@ for (var i = 0; i < Q.parties.length; i++) {
 
 // Projected election results
 Q.projected_results = "";
-for (var i = 0; i < Q.parties.length; i++) {
-    var p = Q.parties[i];
+var projectedOrder = Q.parties.slice().sort(function(a, b) {
+    return (Q[b + '_votes_display'] || 0) - (Q[a + '_votes_display'] || 0);
+});
+for (var i = 0; i < projectedOrder.length; i++) {
+    var p = projectedOrder[i];
     var votes = Q[p + '_votes_display'];
-    if (votes !== undefined && votes > 1) {
+    if (votes !== undefined) {
         var change = Q[p + '_votes_change'] || 0;
         var changeText = '';
         if (change > 0)      changeText = ' <span style="color:#4caf50">(+' + change + ')</span>';
@@ -955,17 +958,14 @@ function breakdownFor(id) {
     for (var i = 0; i < Q.parties.length; i++) {
         var p = Q.parties[i];
         var val = Q[id + '_' + p + '_display'];
-        if (val !== undefined && val > 1) out += fmtLine(Q.party_labels[p], val);
+        if (val !== undefined) out += fmtLine(Q.party_labels[p], val);
     }
     return out;
 }
 
 // ============================================================================
-// CLASS BREAKDOWN: one tab per group, each tab = one table with every party.
-// Columns = the group overall + its subgroups, so nothing is cut off.
-// The tabs are drawn in on-display (see renderClassTabs).
+// CLASS BREAKDOWN
 // ============================================================================
-var MIN_SHARE = 1;   // parties at or below this % in every column are hidden (as before)
 var C_UP = '#4caf50', C_DOWN = '#e53935', C_FLAT = '#888';
 
 function nice(id) {
@@ -973,16 +973,21 @@ function nice(id) {
 }
 function grey(txt) { return '<span style="color:' + C_FLAT + '">' + txt + '</span>'; }
 
-// cols: [{id, label, sub}] -> table, rows = parties (biggest nationally first)
-function tableHtml(cols) {
-    var seen = {}, plist = [];
-    cols.forEach(function(c) {
-        Q.parties.forEach(function(p) {
-            var v = Q[c.id + '_' + p + '_display'];
-            if (v !== undefined && v > MIN_SHARE && !seen[p]) { seen[p] = 1; plist.push(p); }
-        });
+// cols: [{id, label, sub}] -> table, rows = every party with data, sorted by biggest vote share.
+// sortId: column id to sort by (default: first column; null = national vote, used by the overview)
+function tableHtml(cols, sortId) {
+    var plist = [];
+    Q.parties.forEach(function(p) {
+        var has = cols.some(function(c) { return Q[c.id + '_' + p + '_display'] !== undefined; });
+        if (has) plist.push(p);
     });
-    plist.sort(function(a, b) { return (Q[b + '_votes'] || 0) - (Q[a + '_votes'] || 0); });
+    var key = function(p) {
+        if (sortId === null) return Q[p + '_votes_display'] || 0;
+        return Q[(sortId || cols[0].id) + '_' + p + '_display'] || 0;
+    };
+    plist.sort(function(a, b) {
+        return (key(b) - key(a)) || ((Q[b + '_votes_display'] || 0) - (Q[a + '_votes_display'] || 0));
+    });
 
     var line = 'border-bottom:1px solid ' + C_FLAT + ';';
     var nb = 'word-break:keep-all;overflow-wrap:normal;hyphens:none;';
@@ -999,7 +1004,7 @@ function tableHtml(cols) {
         cols.forEach(function(c) {
             var v = Q[c.id + '_' + p + '_display'];
             var ch = Q[c.id + '_' + p + '_change'] || 0;
-            if (v === undefined || v <= MIN_SHARE) {
+            if (v === undefined) {
                 h += '<td style="text-align:right;padding:2px 6px;">' + grey('–') + '</td>';
             } else {
                 var d = ch > 0 ? '<span style="color:' + C_UP + '">+' + ch + '</span>'
@@ -1067,7 +1072,7 @@ function unemployedMakeup() {
 var panels_ = {}, tabs_ = [];
 
 tabs_.push({ id: 'overview', label: 'Overview' });
-panels_.overview = tableHtml(groups_.map(function(g) { return { id: g.id, label: g.label, sub: g.sub }; })) +
+panels_.overview = tableHtml(groups_.map(function(g) { return { id: g.id, label: g.label, sub: g.sub }; }), null) +
                    note('Click a tab above to see a group split into its subgroups.');
 
 function sameAs(a, b) {
