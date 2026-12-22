@@ -23,8 +23,8 @@ Sozialistische Arbeiter-Jugend (SAJ – Socialist Workers' Youth) strength: [+ s
 - @newspapers: Fund more newspapers and journalists.
 - @welfare: Fund more mutual aid and welfare programs.
 - @culture: Fund sports leagues, educational, and cultural programs.
-- @rural_help: Use DLV (Deutscher Landarbeiter-Verband) to fund agricultural workers.
 - @youth: We have the reputation of being a party for old men. Support the youth organizations.
+- @rural_help: Use DLV (Deutscher Landarbeiter-Verband) to fund agricultural workers.
 - @spd_world_1: German Athletic Club invites us to co-operate with them. This will also open our own sub-world to the rest of Germany.
 - @nothing: Do not increase funding for any program.
 - @easy_discard
@@ -93,10 +93,10 @@ We do not fund any party organizations.
 
 
 @rural_help
-unavailable-subtitle: [? if spd_leftist or spd_centrist: Despite agricultural workers being apart of proletariat, industrial working class remains our main priority and therefore we won't waste resources on less conscious members of proletariat.  ?] [? if center_strength + left_strength >= 50 : Marxist factions dissuade us from doing this. ?]  [? if commercialized_media < 1: We have no influence amongst agricultural proletariat. Perhaps, expanding our media could solve this issue? ?] [? if resources < 1: Not enough resources. ?]
-choose-if: not spd_centrist and not spd_leftist and commercialized_media >= 1 and center_strength + left_strength < 50 and resources >= 1
+unavailable-subtitle: [? if spd_left or spd_centrist: Despite agricultural workers being apart of proletariat, industrial working class remains our main priority and therefore we won't waste resources on less conscious members of proletariat.  ?] [? if center_strength + left_strength >= 50 : Marxist factions dissuade us from doing this. ?]  [? if commercialized_media < 1: We have no influence amongst agricultural proletariat. Perhaps, expanding our media could solve this issue? ?] [? if resources < 1: Not enough resources. ?]
+choose-if: not spd_centrist and not spd_left and commercialized_media >= 1 and center_strength + left_strength < 50 and resources >= 1
 subtitle: -1 resources.
-on-arrival: resources -= 1; socialism += rural / 4; rural_agri_spd += 8*(1 - dissent); workers_spd += 3*(1 - dissent); rural_agri_dnvp -= 2; labor_dissent -= 5; labor_strength += 4 
+on-arrival: resources -= 1; socialism += rural / 4; rural_agri_spd += 6*(1 - dissent); workers_spd += 3*(1 - dissent); rural_agri_dnvp -= 2; labor_dissent -= 5; labor_strength += 4 
 
 Using our ties with ADGB's affiliate German Agricultural Workers' Union (DLV), we have funded DLV's rural newspapers and helped them expand or create new local networks. Junkers are displeased at our intervention.
 

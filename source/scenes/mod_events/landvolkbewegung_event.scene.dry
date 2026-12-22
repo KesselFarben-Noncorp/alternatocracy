@@ -29,6 +29,12 @@ This wave of agrarian fury is inevitable and we are unable to contain it.
 
 @suppress
 choose-if: prussian_police_loyalty >= 0.70 and resources >= 2
+subtitle: {! <details>
+  <summary>The end of the movement</summary>
+  <p>Looks like this ends with cold, silent winter....</p>
+</details>
+!}
+achievement: winterschwelen
 unavailable-subtitle: [? if prussian_police_loyalty < 0.70: Due to damage from controversies around Schleswig-Holstein's leadership and reactionary tendencies in local police, they will not suppress farmer rallies. ?] [? if resources < 2: We lack sufficient resources to suppress the Landvolkbewegung. ?]
 on-arrival: rural_spd -= 4; workers_spd -= 1; left_dissent += 3; center_dissent += 3; reformist_dissent += 3; rural_dnvp -= 1; rural_ddp -= 1; rural_dvp -= 1; landvolkbewegung = 0; rural -= 0.5; prussian_police_loyalty += 0.05; pro_republic -= 5; resources -= 2
 

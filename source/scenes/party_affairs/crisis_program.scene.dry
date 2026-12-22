@@ -23,7 +23,7 @@ Meanwhile, moderates and reformists draw up proposals for a limited plan of job 
 
 **Left Plan** progress: [+ nationalization_support +] / 10.
 
-[? if year >= 1931 or uk_socialism = 1: **Labor Plan** progress: [+ wtb_support +] / 10. ?]
+[? if year >= 1931 or uk_socialism = 1 or wtb_support >= 4: **Labor Plan** progress: [+ wtb_support +] / 10. ?]
 
 **Reformist Plan** progress: [+ moderate_plan_support +] / 5.
 
@@ -47,7 +47,7 @@ Our policy course is currently that nothing can be done to alleviate the depress
 @support_labor
 subtitle: Call for increased public works and fiscal stimulus.
 unavailable-subtitle: The Labor faction is not strong enough.
-view-if: uk_socialism >= 1 or year >= 1931
+view-if: uk_socialism >= 1 or year >= 1931 or wtb_support >= 4
 choose-if: (labor_strength >= left_strength and labor_strength >= center_strength and labor_strength >= reformist_strength)
 on-arrival: center_dissent += 10; left_dissent += 5; labor_strength += 5; wtb_support += 1;
 go-to: plan_adopted if wtb_support >= 10; plan_support if wtb_support < 10
