@@ -1,18 +1,48 @@
-title: DNVP Congress
-subtitle: Main theme: Parliamentary defeat, Hugenberg's surge and Lambach's article.
+title: The Future of Nationalist Party.
+subtitle: The turning point of the DNVP.
 tags: event
 view-if: year >= 1928 and month >= 10 and not dnvp_banned and not extended_content
 max-visits: 1
 new-page: true
 on-arrival: dnvp_loss_1 = old_dnvp_r - dnvp_r;
 
-= DNVP Congress
+= The future of **Nationalist Party**
 
-Following the last election, DNVP has suffered heavy loss of the votes from all parties represented in the Reichstag, losing about [+ dnvp_loss_1 +] of representation.
+The July "Lambach Article" affair left the DNVP in the state of a ticking bomb. [? if westarp_resigned: Even though Westarp remains chairman until the next congress, his resignation—forced by mounting pressure—all but spells doom for the moderates fighting the creeping influence of Hugenberg and his Pan-German allies. The affair ends with Lambach’s return, his expulsion overturned by a party court in favor of a reprimand, yet that outcome still emboldens Pan-German radicals. Believing they can seize the momentum and exploit moderate disarray to mobilize allied districts and sway the vote, they are backed by Hugenberg—who retaliates on August 28 with "Block oder Brei?" ("Compact Block or Mush?") in the Berliner Lokal-Anzeiger, demanding the party remake itself from a soft, compromising parliamentary "mush" into an ideologically pure, iron-hard "block" to destroy the republic once and for all. ?] [? if not westarp_resigned: Despite mounting pressure from radicals calling for his resignation, Count Westarp refuses to yield or punish Walther Lambach, arguing that—contradictory article or not—Lambach is an indisputable monarchist and the scandal is merely inflated by Hugenberg’s media empire. Even amid Pan-German assaults and Hugenberg’s retaliatory threats to freeze party finances alongside "Block oder Brei?" ("Compact Block or Mush?") in the Berliner Lokal-Anzeiger, Westarp is urged to subordinate all interests to the national goal: destroying the republic. ?]
 
-This defeat disheartened DNVP's current leader Kuno von Westarp, who has stepped down from his position to let new congress proceed. However, what actually happened was the pressure from Hugenberg's wing (right wing of the party, that believed that reconciliation with Republic was wrong and harmful), which caused this downfall. Moderates so far have remained beheaded and begun chaotically gather around to find possible opposition against Hugenberg, especially inflammated by the Lambach's article. [? if tariffs < 0: Recent government's actions aimed at opening market to foreign products have threatened the positions of rural populace and Junkers; those groups representing these interests have rallies against Hugenberg. ?] [? if dnvp_in_government: Nonetheless, recent entrance into the government has emboldened the moderates, though another electoral defeat will guarantee the victory of Hugenberg. ?]
+Meanwhile, from July through September, the battle for the DNVP turns into a tug-of-war across unions, heavy industry, agrarian lobbies, and regional organs.
 
-Nationalist party now remains between keeping their heart on Republic or taking the turn towards the **Katastrophenpolitik**, unorganized group of thoughts aimed at destablizing the Republic and eventual polarization of German politics.
+- @1: What about finances?
+
+@1
+
+= Financial Warfare
+
+A central pillar of Hugenberg's strategy is his leverage over big-business funding. Using his industrial ties and coal-sector backing alongside figures like Emil Kirdorf and Fritz Thyssen, Hugenberg tries to starve Westarp's moderate executive of money. Westarp counters by mobilizing rival heavy-industry leaders: Paul Reusch (Gutehoffnungshütte) and Fritz Springorum (Hoesch) back his state-conservative line and fear the fallout of Hugenberg's radicalism. Working through Martin Blank, Springorum keeps direct industrial funding flowing to the party and holds out a monthly subsidy of 5,000 Reichsmarks from western iron interests for the central executive.
+
+When Hugenberg tries to press the party over a 50,000-Reichsmark election advance, Springorum steps in to repay the sum out of industrial channels so the executive is not left beholden to Hugenberg's purse strings.
+
+Simultaneously, the key socio-economic interest groups tied to the DNVP reorganize their internal structures to insulate themselves from the party's civil war—and to protect their bargaining power before the leadership showdown peaks:
+
+— Reichs-Landbund (RLB) Reorganization (August 1, 1928): Confronted by an agrarian electoral exodus toward the rival CNBLP—and with two conservative parties now competing for the rural vote—the agricultural lobby overhauls its executive on August 1 into a tripartite presidium engineered to balance regional, class, and partisan fault lines. Martin Schiele (former Reich Minister of Agriculture and a close ally of Westarp) anchors Elbean estate agriculture; Karl Hepp (a prominent agrarian leader tied to CNBLP circles) represents western and central small- and middle-sized farmers; and Albrecht Bethge speaks for smallholders and independent proprietors. Rather than retreating into passive neutrality, Schiele emerges as an outspoken defender of parliamentary protectionist tariffs and one of Hugenberg's sharpest critics inside the nationalist camp, acutely aware that rural leverage over issues like German-Polish trade negotiations depends on keeping a viable legislative strategy alive.
+
+— Christian-Social Mobilization (August 19, 1928): On August 19, the DNVP's Christian-Social faction gathers in Bielefeld for a national congress—laying the organizational groundwork for the Christian-Social Reich Association (CSRV)—as trade-union secretaries and Protestant social activists Emil Hartwig, Wilhelm Koch, and Reinhard Mumm try to rally working-class and white-collar conservatives. The assembly reaffirms its loyalty to Protestant labor and salaried interests while issuing a public warning against turning the DNVP into a mere instrument of heavy industrial capital, even as tensions simmer over whether to stay inside the party or break toward independent Christian-Social formations.
+
+- @2: Congress is closing in...
+
+@2
+
+As the date for the electing congress approached, the radical faction recognized that Hugenberg faced deep resistance within the parliamentary delegation and among moderate regional leaders. To overcome this obstacle, Hugenberg’s lieutenants devised a scheme for institutional reorganization.
+
+= The Quaatz-Steinhoff Reform Plan ("Dreimännerskat")
+
+On October 1, 1928, Reinhold Quaatz (a close confidant of Hugenberg) and Werner von Steinhoff privately printed and circulated 400 to 500 copies of a formal memorandum titled "Denkschrift zur Reform der Parteiorganisation" ("Memorandum on the Reform of the Party Organization"). The central provisions of the plan included:
+
+Establishment of a Triumvirate: Replacing the single national chairman with a three-member leadership collective (Dreimännerkollegium or "Triumvirate"). The proposed trio consisted of Count Kuno von Westarp (to retain parliamentary authority), Alfred Hugenberg (to direct political strategy and propaganda), and Friedrich von Winterfeld (chairman of the DNVP delegation in the Prussian Landtag and a hardline Hugenberg ally).
+
+Abolition of the Parteileitung: Eliminating the 32-member Party Directorate (Parteileitung)—an executive body that included representatives of trade unions, women's committees, and press officers, which had historically exercised veto power over the party chairman—and concentrating executive authority in an expanded Party Executive Committee (Parteivorstand) dominated by regional district chairmen.
+
+Curbing Delegation Autonomy: Formally subjecting the decisions of the Reichstag parliamentary delegation to the ideological directives of the new executive committee.
 
 - @result: The congress results in...
 
