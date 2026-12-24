@@ -1,0 +1,44 @@
+title: ASPD catapulted into national scene!
+subtitle: ASPD expanding beyond Saxony?
+tags: event
+view-if: year == 1929 and weeks >= 2 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1
+max-visits: 1
+priority: -1
+face-image: img/aspd_new.jpg
+new-page: true
+on-arrival: {!
+
+// set up the infrastructure
+Q.aspd_party_formed = 1;
+Q.aspd_formed = 0;
+Q.parties.push('aspd');
+
+Q.workers_aspd = 2;
+Q.workers_spd -= 1;
+Q.new_middle_aspd = 1;
+Q.old_middle_aspd = 0;
+Q.rural_aspd = 0;
+Q.unemployed_aspd = 2;
+Q.catholics_aspd = 0;
+
+Q.workers_other -= 2;
+
+if (Q.unions_independent) {
+    Q.workers_aspd += 4;
+}
+
+// update all records
+Q.aspd_r = 0;
+Q.old_aspd_r = 0;
+for (var record of Q.election_records) {
+    record['aspd'] = 0;
+}
+for (var record of Q.party_support_records) {
+    record['aspd'] = 0;
+}
+
+!}
+
+= ASPD enters the national politics?
+
+Huh.
