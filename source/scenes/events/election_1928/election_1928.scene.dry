@@ -260,7 +260,7 @@ if (Q.cnblp_formed && Q.cnblp_r) {
 
 Q.aspd_row_html = "";
 if (Q.aspd_party_formed && Q.aspd_r) {
-    Q.aspd_row_html = '<tr><td><div class="box" style="background-color:#1B2A5E"> </div> ' +
+    Q.aspd_row_html = '<tr><td><div class="box" style="background-color:#C30000"> </div> ' +
         (Q.aspd_name || "ASPD") + ':</td><td>' + Q.aspd_r_disp + '%</td><td>' + Q.str_change_aspd + '</td><td>' + Q.aspd_seats + '</td></tr>';
 }
  
