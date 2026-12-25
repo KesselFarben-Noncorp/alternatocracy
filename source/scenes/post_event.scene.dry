@@ -506,6 +506,12 @@ function updateDuesPressure() {
 function applyYearlyShifts() {
     var s = Q.severity;
 
+    if (Q.aspd_party_formed) {
+        Q.workers_youth_aspd += 1/12 * (Q.nationalism * 0.10) * s;
+        Q.workers_prime_aspd += 0.5/12 * (Q.nationalism * 0.10) * s;
+        Q.workers_youth_unemployed_aspd += 2/12 * (Q.nationalism * 0.10) * s;
+    }
+
     if (Q.year == 1928) {
         if (Q.dnvp_in_government == 1) {
             Q.rural_dnvp -= 5/12;
