@@ -269,7 +269,7 @@ if (Q.aspd_formed >= 1) {
     movements.push({
         name: "Alte Sozialdemokratische Partei Deutschlands",
         ideology: Q.aspd_ideology || 'National Social Democracy',
-        leader: Q.aspd_leader || 'Buck'
+        leader: Q.aspd_party_leader || 'Buck'
     });
 }
 

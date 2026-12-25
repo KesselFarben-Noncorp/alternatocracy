@@ -104,7 +104,7 @@ Q.wp_ideology = "Mittelstand Corporatism";
 Q.vrp_ideology = "Revaluation Populism";
 Q.landvolkbewegung_ideology = "Rural Populism";
 Q.aspd_ideology = "National Social Democracy";
-Q.aspd_leader = "Buck";
+Q.aspd_party_leader = "Buck";
 
 Q.landvolkbewegung_leader = "Johansen";
 Q.johansen_plan = 0;

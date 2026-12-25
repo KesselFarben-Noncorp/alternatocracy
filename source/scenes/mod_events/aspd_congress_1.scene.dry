@@ -69,7 +69,7 @@ if (Q.aspd_revolutionary_points > 5) Q.aspd_natbol = 1;
 go-to: aspd_natbol if aspd_natbol; aspd_reformist if not aspd_natbol
 
 @aspd_natbol
-on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_leader = "Niekisch"
+on-arrival: aspd_ideology = "Proletarian Nationalism"; aspd_party_leader = "Niekisch"
 
 = ASPD faces the leadership change!
 
