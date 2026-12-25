@@ -472,7 +472,7 @@ if (Q.aspd_party_formed && Q.aspd_r) {
     var aspd_pidx = Q.partyData.findIndex(function(d) { return d.id === 'dnvp'; });
     Q.partyData.splice(aspd_pidx + 1, 0, {
         id: "aspd", name: Q.aspd_name || "ASPD",
-        seats: Q.aspd_seats, color: "#1B2A5E", show: true
+        seats: Q.aspd_seats, color: "#C30000", show: true
     });
 }
 !}
