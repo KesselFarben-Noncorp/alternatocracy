@@ -1,7 +1,7 @@
 title: ASPD catapulted into national scene!
 subtitle: ASPD expanding beyond Saxony?
 tags: event
-view-if: year == 1929 and weeks >= 2 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1
+view-if: year == 1929 and month == 3 and weeks >= 2 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1
 max-visits: 1
 priority: -1
 face-image: img/aspd_new.jpg
@@ -41,4 +41,10 @@ for (var record of Q.party_support_records) {
 
 = ASPD enters the national politics?
 
-Huh.
+Following the transformation of the ASPD into a **national-revolutionary** force, Ernst Niekisch gathered support from right-wing paramilitary combat leagues, including radical elements from the *Stahlhelm*, the *Jungdeutscher Orden*, *Bund Oberland*, and *Bund Wehrwolf*. Concurrently, with the recent expulsion of extreme *völkisch* agitators from the *Stahlhelm*, its leader Franz Seldte opened formal ties with the ASPD. Seldte aimed to sway the newly re-oriented party into a broader national coalition, hoping the ASPD could mobilize non-unionized workers and peel away voters from the KPD, thereby advancing his objective of consolidating anti-Marxist forces "from below".
+
+Niekisch’s motivation for collaborating with the far right, however, lay in his belief that he could steer these nationalist veterans away from reactionary-monarchist tendencies and toward **National Bolshevism**. By fusing social revolution with national liberation, Niekisch envisioned uniting front-soldiers and industrial workers into an uncompromising front capable of **overthrowing the Western-backed Versailles system**.
+
+Under Niekisch's leadership, the transformed ASPD will be most active inexpanding its cadre network into key industrial peripheries, veteran strongholds, and non-unionized worker demographics across Central and Northern Germany, especially in The Free State of Brunswick, where regional leader of Stahlhelm has joined ASPD, driving much of paramilitary here to back ASPD over right wing parties. 
+
+- @root: Traditional right is facing the crisis...
