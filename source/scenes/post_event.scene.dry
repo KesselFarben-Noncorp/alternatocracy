@@ -510,6 +510,8 @@ function applyYearlyShifts() {
         Q.workers_youth_aspd += 1/12 * (Q.nationalism * 0.10) * s;
         Q.workers_prime_aspd += 0.5/12 * (Q.nationalism * 0.10) * s;
         Q.workers_youth_unemployed_aspd += 2/12 * (Q.nationalism * 0.10) * s;
+        if (Q.unions_independent) Q.workers_prime_aspd += 3/12;
+        if (Q.unions_independent) Q.workers_pensioners_aspd += 1/12;
     }
 
     if (Q.year == 1928) {

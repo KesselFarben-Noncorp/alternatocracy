@@ -1,0 +1,11 @@
+title: Soldiers and workers are unifying?...
+subtitle: Third front, it seems like.
+tags: event
+view-if: year == 1929 and month == 6 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1
+max-visits: 1
+priority: -1
+face-image: img/bund.jpg
+new-page: true
+
+= "Neue Front von Arbeitern und Soldaten" is formed!
+
