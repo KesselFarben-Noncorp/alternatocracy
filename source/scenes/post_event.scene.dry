@@ -72,6 +72,7 @@ const IDEO_KEYWORDS = [
     [/hanoverian agrarianism/i,                   15],
     [/hanseatic agrarian conservatism/i,          15],
     [/prussian legitimist monarchism/i,           16],
+    [/revolutionary nationalism/i,                18],
 
     [/völkisch liberalism/i,                      16],
     [/populist agrarian conservatism/i,           16],
@@ -512,6 +513,18 @@ function applyYearlyShifts() {
         Q.workers_youth_unemployed_aspd += 2/12 * (Q.nationalism * 0.10) * s;
         if (Q.unions_independent) Q.workers_prime_aspd += 3/12;
         if (Q.unions_independent) Q.workers_pensioners_aspd += 1/12;
+    }
+    if (Q.front_neue_formed){
+        Q.workers_youth_dnvp -= 2/12;
+        Q.workers_youth_ddp -= 1/12;
+        Q.workers_youth_unemployed_dnvp -= 1/12;
+        Q.workers_youth_unemployed_dvp -= 2/12;
+        Q.workers_youth_unemployed_ddp -= 2/12;
+        Q.workers_youth_unemployed_wp -= 2/12;
+        Q.workers_youth_unemployed_aspd += 2/12;
+        Q.workers_youth_unemployed_nsdap -= 2/12;
+        Q.workers_prime_unemployed_nsdap -= 2/12;
+        Q.sh_strength += 10/12;
     }
 
     if (Q.year == 1928) {

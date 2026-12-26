@@ -297,6 +297,14 @@ if (Q.landvolkbewegung >= 1) {
     });
 }
 
+if (Q.front_neue_formed >= 1) {
+    movements.push({
+        name: "Neue Front von Arbeitern und Soldaten",
+        ideology: Q.neue_front_ideology || 'National Bolshevism',
+        leader: Q.neue_front_leader || 'Niekisch'
+    });
+}
+
 // future movements: push more entries here
 
 var movementsHtml = "";

@@ -111,6 +111,8 @@ Q.johansen_plan = 0;
 Q.german_peasantry = 1;
 Q.reichslandbund = 1;
 Q.aspd_formed = 1;
+Q.neue_front_leader = "Niekisch";
+Q.neue_front_ideology = "Revolutionary Nationalism"
 
 Q.bvp_party_leader = "Held";
 Q.bvp_relation = 25;
