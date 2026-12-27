@@ -96,8 +96,8 @@ Q.party_sections_text = '';
 Q.leader_event_display_text = '';
  
 // ---- SPD leadership event (shown in its own section) ----
-if (Q.leader_event_flavor_timer >= 1 && Q.leader_event_description) {
-    Q.leader_event_display_text = Q.leader_event_description;
+if (Q.leader_actions_enabled && Q.leader_event_flavor_timer >= 1 && Q.leader_event_description) {
+    Q.leader_event_display_text = '<h1>Party leadership</h1><p>' + Q.leader_event_description + '</p>';
 }
  
 // ---- Other parties ----
@@ -121,10 +121,86 @@ for (const party of Q.parties) {
 }
  
 Q.daily_event_display_text = Q.daily_event_description || '';
+
+// ---- Action log (collapsed, filterable, newest first) ----
+window.filterActionLog = function (el) {
+    var box = el.closest('.action-log');
+    var party = box.querySelector('.log-party').value;
+    var type = box.querySelector('.log-type').value;
+    var text = box.querySelector('.log-search').value.trim().toLowerCase();
+    var filtering = party || type || text;
+    var total = 0;
+    box.querySelectorAll('.log-year').forEach(function (year, i) {
+        var shown = 0;
+        year.querySelectorAll('.log-entry').forEach(function (e) {
+            var ok = (!party || e.dataset.party === party)
+                  && (!type || e.dataset.type === type)
+                  && (!text || e.textContent.toLowerCase().indexOf(text) !== -1);
+            e.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+        });
+        year.style.display = shown ? '' : 'none';
+        year.open = filtering ? shown > 0 : i === 0;
+        total += shown;
+    });
+    box.querySelector('.log-count').textContent = total + ' shown';
+};
+
+var log = Q.action_log || [];
+var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var typeNames = { party: 'Party', government: 'Government', leader: 'Leadership' };
+
+function logPartyName(id) {
+    var name = Q[id + '_name'];
+    return (typeof name === 'string' && name.trim() !== '') ? name.trim() : id.toUpperCase();
+}
+
+function logActionName(key) {
+    var s = key.replace(/^(fin|fp|int|ag|jus|sci|edu)_/, '').replace(/_/g, ' ');
+    return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function options(values, label) {
+    return values.map(function (v) {
+        return '<option value="' + v + '">' + label(v) + '</option>';
+    }).join('');
+}
+
+var partiesSeen = [], typesSeen = [], years = [], byYear = {};
+for (var i = log.length - 1; i >= 0; i--) {
+    var a = log[i];
+    if (partiesSeen.indexOf(a.party) === -1) partiesSeen.push(a.party);
+    if (typesSeen.indexOf(a.type) === -1) typesSeen.push(a.type);
+    if (!byYear[a.y]) { byYear[a.y] = []; years.push(a.y); }
+    byYear[a.y].push(
+        '<div class="log-entry" data-party="' + a.party + '" data-type="' + a.type + '" style="margin:0.5em 0;">'
+        + '<strong>' + months[a.m - 1] + ' ' + a.y + ', week ' + (a.w + 1) + '</strong> · '
+        + logPartyName(a.party) + ' · ' + typeNames[a.type] + ' · ' + logActionName(a.key)
+        + '<br><small>' + a.text + '</small></div>'
+    );
+}
+partiesSeen.sort(function (x, y) { return logPartyName(x).localeCompare(logPartyName(y)); });
+
+var body = '<p>No actions recorded yet.</p>';
+if (log.length) {
+    body = '<p>'
+        + '<select class="log-party" aria-label="Party" onchange="filterActionLog(this)"><option value="">All parties</option>'
+        + options(partiesSeen, logPartyName) + '</select> '
+        + '<select class="log-type" aria-label="Type" onchange="filterActionLog(this)"><option value="">All types</option>'
+        + options(typesSeen, function (t) { return typeNames[t]; }) + '</select> '
+        + '<input class="log-search" type="search" placeholder="Search, e.g. tariffs or Mar 1929" aria-label="Search" oninput="filterActionLog(this)"> '
+        + '<small class="log-count">' + log.length + ' shown</small></p>'
+        + '<div style="max-height:24em;overflow-y:auto;">'
+        + years.map(function (y, i) {
+            return '<details class="log-year"' + (i === 0 ? ' open' : '') + '><summary>' + y
+                + ' (' + byYear[y].length + ')</summary>' + byYear[y].join('') + '</details>';
+        }).join('')
+        + '</div>';
+}
+
+Q.action_log_text = '<details class="action-log"><summary><strong>Action log</strong> (' + log.length + ')</summary>' + body + '</details>';
  
 !}
- 
-= Party leadership
  
 [? if leader_event_display_text != 0: [+ leader_event_display_text +] ?]
  
@@ -135,3 +211,5 @@ Q.daily_event_display_text = Q.daily_event_description || '';
 = Daily events
  
 [? if daily_event_display_text != 0: [+ daily_event_display_text +] ?]
+ 
+[? if action_log_text != 0: [+ action_log_text +] ?]

@@ -1800,6 +1800,18 @@ function lobbyPressure() {
         + (Q.capital_strike_progress || 0) * 0.5;
 }
  
+// ---- Action log ------------------------------------------------------------
+
+Q.action_log = Q.action_log || [];
+
+// type: 'party', 'government' or 'leader'
+function logAction(type, party, key, text) {
+    Q.action_log.push({
+        y: Q.year, m: Q.month, w: Q.weeks,
+        type: type, party: party, key: key, text: text
+    });
+}
+
 // ---- Party actions ---------------------------------------------------------
  
 Q.GLOBAL_PARTY_ACTIONS = {
@@ -2038,6 +2050,7 @@ function runPartyActions(party) {
     Q[timerKey] = pool[chosen].timer;
     Q[descKey] = pool[chosen].description;
     Q.GLOBAL_PARTY_ACTIONS[chosen].apply(party);
+    logAction('party', party, chosen, pool[chosen].description);
     Q[party + '_flavor_action_timer'] = 3;
 }
  
@@ -2822,6 +2835,7 @@ function runPartyGovernmentActions(party) {
     Q[timerKey] = pool[chosen].timer;
     Q[descKey] = pool[chosen].description;
     Q.GLOBAL_PARTY_GOVERNMENT_ACTIONS[chosen].apply(party);
+    logAction('government', party, chosen, pool[chosen].description);
     Q[party + '_government_flavor_action_timer'] = 3;
 }
  
@@ -2938,10 +2952,13 @@ function runLeaderEvents() {
     Q[descKey] = pool[chosen].description;
     Q.leader_last_event = chosen;
     Q.LEADER_EVENTS[chosen].apply();
+    logAction('leader', 'spd', chosen, pool[chosen].description);
     Q.leader_event_flavor_timer = 3;   
 }
  
-runLeaderEvents();
+// TEMPORARILY DISABLED. Set to 1 to restore leader actions and their news section.
+Q.leader_actions_enabled = 0;
+if (Q.leader_actions_enabled) runLeaderEvents();
 
 }
 
