@@ -1805,10 +1805,25 @@ function lobbyPressure() {
 Q.action_log = Q.action_log || [];
 
 // type: 'party', 'government' or 'leader'
-function logAction(type, party, key, text) {
+function applyAndLog(type, party, key, text, apply) {
+    var before = Object.assign({}, Q);
+    apply();
+    var fx = [];
+    for (var k in Q) {
+        var now = Q[k], old = before[k];
+        if (now === old || /_timer$/.test(k)) continue;
+        if (typeof now === 'number') {
+            var range = Q.capped_var_ranges[k];
+            if (range) now = Math.min(range[1], Math.max(range[0], now));
+            var d = Math.round((now - (old || 0)) * 100) / 100;
+            if (d) fx.push([k, d]);
+        } else if (typeof now === 'string') {
+            fx.push([k, now]);
+        }
+    }
     Q.action_log.push({
         y: Q.year, m: Q.month, w: Q.weeks,
-        type: type, party: party, key: key, text: text
+        type: type, party: party, key: key, text: text, fx: fx
     });
 }
 
@@ -2049,8 +2064,8 @@ function runPartyActions(party) {
  
     Q[timerKey] = pool[chosen].timer;
     Q[descKey] = pool[chosen].description;
-    Q.GLOBAL_PARTY_ACTIONS[chosen].apply(party);
-    logAction('party', party, chosen, pool[chosen].description);
+    applyAndLog('party', party, chosen, pool[chosen].description,
+        () => Q.GLOBAL_PARTY_ACTIONS[chosen].apply(party));
     Q[party + '_flavor_action_timer'] = 3;
 }
  
@@ -2834,8 +2849,8 @@ function runPartyGovernmentActions(party) {
  
     Q[timerKey] = pool[chosen].timer;
     Q[descKey] = pool[chosen].description;
-    Q.GLOBAL_PARTY_GOVERNMENT_ACTIONS[chosen].apply(party);
-    logAction('government', party, chosen, pool[chosen].description);
+    applyAndLog('government', party, chosen, pool[chosen].description,
+        () => Q.GLOBAL_PARTY_GOVERNMENT_ACTIONS[chosen].apply(party));
     Q[party + '_government_flavor_action_timer'] = 3;
 }
  
@@ -2951,8 +2966,8 @@ function runLeaderEvents() {
     Q[timerKey] = pool[chosen].timer;
     Q[descKey] = pool[chosen].description;
     Q.leader_last_event = chosen;
-    Q.LEADER_EVENTS[chosen].apply();
-    logAction('leader', 'spd', chosen, pool[chosen].description);
+    applyAndLog('leader', 'spd', chosen, pool[chosen].description,
+        () => Q.LEADER_EVENTS[chosen].apply());
     Q.leader_event_flavor_timer = 3;   
 }
  

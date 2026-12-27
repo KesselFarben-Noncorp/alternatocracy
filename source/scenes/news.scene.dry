@@ -160,6 +160,21 @@ function logActionName(key) {
     return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+function effectText(change) {
+    var key = change[0], value = change[1];
+    var label = key.replace(/_/g, ' ');
+    (Q.classes || []).concat('unemployed').forEach(function (c) {
+        if (key.indexOf(c + '_') !== 0) return;
+        var party = key.slice(c.length + 1);
+        if ((Q.parties || []).indexOf(party) !== -1) {
+            label = logPartyName(party) + ' support (' + c.replace(/_/g, ' ') + ')';
+        }
+    });
+    label = label.charAt(0).toUpperCase() + label.slice(1);
+    if (typeof value !== 'number') return label + ': ' + value;
+    return label + ' ' + (value > 0 ? '+' : '') + value;
+}
+
 function options(values, label) {
     return values.map(function (v) {
         return '<option value="' + v + '">' + label(v) + '</option>';
@@ -176,7 +191,9 @@ for (var i = log.length - 1; i >= 0; i--) {
         '<div class="log-entry" data-party="' + a.party + '" data-type="' + a.type + '" style="margin:0.5em 0;">'
         + '<strong>' + months[a.m - 1] + ' ' + a.y + ', week ' + (a.w + 1) + '</strong> · '
         + logPartyName(a.party) + ' · ' + typeNames[a.type] + ' · ' + logActionName(a.key)
-        + '<br><small>' + a.text + '</small></div>'
+        + '<br><small>' + a.text + '</small>'
+        + (a.fx ? '<br><small><em>Effects:</em> ' + (a.fx.map(effectText).join(', ') || 'no direct change') + '</small>' : '')
+        + '</div>'
     );
 }
 partiesSeen.sort(function (x, y) { return logPartyName(x).localeCompare(logPartyName(y)); });
