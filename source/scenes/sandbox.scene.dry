@@ -2625,5 +2625,5 @@ window.dendryUI.injectCodeLab();
 
 {!<div id="code-lab"></div>!}
 
-- @technical: Back
+- @sandbox_menu: Back
 
