@@ -22,6 +22,7 @@ go-to: sandbox_menu
 - @t_timers: All timers
 - @css_tool: CSS editor
 - @achieve: Achieve
+- @code_lab: Code lab
 - @sandbox_menu: Back
 
 @achieve
@@ -1809,3 +1810,820 @@ title: CSS editor
 *Changes live in the page only. They survive scene changes but not a page reload, and they are not stored in saves. Use "Show injected CSS" to copy rules into your stylesheet once you like them.*
 
 - @sandbox_menu: Back
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@code_lab
+title: Code lab
+on-display: {!
+if (!window.dendryUI.injectCodeLab) {
+window.dendryUI.injectCodeLab = function() {
+    var container = document.getElementById('code-lab');
+    if (!container) return;
+    container.innerHTML = '';
+
+    var D = window.dendryUI;
+    var engine = D.dendryEngine;
+    var LS_KEY = 'dendry_codelab_snippets';
+    D.codeLabBackup = D.codeLabBackup || {};
+    D.codeLabEdits = D.codeLabEdits || {};
+    D.codeLabCreated = D.codeLabCreated || {};
+
+    var inputCss = 'background:#111; color:#0f0; border:1px solid #0f0;' +
+        'padding:6px 10px; font-family:monospace; font-size:13px; outline:none; border-radius:2px;';
+    var btnCss = 'margin:4px 6px 4px 0; background:#0f0; color:#000; border:none;' +
+        'padding:6px 12px; font-family:monospace; font-size:13px; cursor:pointer; border-radius:2px;';
+    var warnCss = btnCss.replace('background:#0f0', 'background:#fa5');
+
+    // ── helpers ──
+    function el(tag, css, text) {
+        var e = document.createElement(tag);
+        if (css) e.style.cssText = css;
+        if (text) e.textContent = text;
+        return e;
+    }
+    function label(text) {
+        return el('div', 'margin:12px 0 4px 0; font-size:12px; font-weight:bold; text-transform:uppercase;', text);
+    }
+    function statusLine() {
+        return el('p', 'font-size:12px; min-height:16px; word-break:break-all; margin:4px 0; text-indent:0;');
+    }
+    function say(node, ok, msg) {
+        node.style.color = ok ? '#5f5' : '#f55';
+        node.textContent = (ok ? '✓ ' : '✗ ') + msg;
+    }
+    function tabHandler(e) {
+        if (e.key === 'Tab' && !e.shiftKey) {
+            e.preventDefault();
+            var t = e.target, s = t.selectionStart;
+            t.value = t.value.slice(0, s) + '  ' + t.value.slice(t.selectionEnd);
+            t.selectionStart = t.selectionEnd = s + 2;
+        }
+    }
+    function area(h) {
+        var t = el('textarea', inputCss + 'width:100%; box-sizing:border-box; height:' + h +
+            'px; white-space:pre; overflow:auto;');
+        t.spellcheck = false;
+        t.setAttribute('autocapitalize', 'off');
+        t.setAttribute('autocorrect', 'off');
+        t.addEventListener('keydown', tabHandler);
+        return t;
+    }
+    function lsGet() {
+        try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function lsSet(o) {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(o)); return true; } catch (e) { return false; }
+    }
+    function fmt(v) {
+        if (v === undefined) return 'undefined';
+        if (typeof v === 'function') return v.toString();
+        try {
+            var seen = [];
+            return JSON.stringify(v, function(k, val) {
+                if (typeof val === 'function') return '[function]';
+                if (val && typeof val === 'object') {
+                    if (seen.indexOf(val) !== -1) return '[repeated/circular]';
+                    seen.push(val);
+                }
+                return val;
+            }, 2);
+        } catch (e) { return String(v); }
+    }
+    function refreshUI() {
+        if (window.updateSidebar) window.updateSidebar();
+        if (window.updateBottomPanel) window.updateBottomPanel();
+    }
+    function clone(v) {
+        if (v && typeof v === 'object') {
+            try { return JSON.parse(JSON.stringify(v)); } catch (e) { return v; }
+        }
+        return v;
+    }
+
+    // ── tabs ──
+    var tabBar = el('div', 'margin-bottom:8px;');
+    var tabC = el('button', btnCss, 'Console');
+    var tabS = el('button', btnCss, 'Scene editor');
+    var consoleBox = el('div');
+    var sceneBox = el('div', 'display:none;');
+    function showTab(w) {
+        consoleBox.style.display = (w === 'c') ? 'block' : 'none';
+        sceneBox.style.display = (w === 's') ? 'block' : 'none';
+    }
+    tabC.addEventListener('click', function() { showTab('c'); });
+    tabS.addEventListener('click', function() { showTab('s'); });
+    tabBar.appendChild(tabC);
+    tabBar.appendChild(tabS);
+    container.appendChild(tabBar);
+    container.appendChild(consoleBox);
+    container.appendChild(sceneBox);
+
+    // =================================================================
+    // CONSOLE
+    // =================================================================
+    var AsyncFn = null;
+    try { AsyncFn = new Function('return Object.getPrototypeOf(async function(){}).constructor;')(); } catch (e) {}
+
+    var EXAMPLES = {
+        'Count scenes': 'return Object.keys(game.scenes).length + " scenes";',
+        'Find qualities by word': '// Qualities whose name contains a word\nvar w = "spd";\nvar r = {};\nObject.keys(Q).forEach(function(k) {\n  if (k.indexOf(w) !== -1) r[k] = Q[k];\n});\nreturn r;',
+        'Find scenes by word': '// Scene ids containing a word\nvar w = "election";\nreturn Object.keys(game.scenes).filter(function(id) {\n  return id.indexOf(w) !== -1;\n});',
+        'Change a quality': '// Add 10 to a quality, then refresh the sidebar\nQ.spd_r = (Q.spd_r || 0) + 10;\nreturn Q.spd_r;',
+        'Log and wait (async)': 'log("start");\nawait new Promise(function(r) { setTimeout(r, 1000); });\nlog("one second later");\nreturn Q.month;'
+    };
+
+    consoleBox.appendChild(label('Script (Q, state, engine, game, window, log are in scope)'));
+    var code = area(170);
+    code.placeholder = '// An expression returns its value:\nQ.spd_r + 5\n\n// Or write statements and use return:\nvar t = 0;\nfor (var i = 0; i < 5; i++) t += i;\nreturn t;';
+    consoleBox.appendChild(code);
+
+    var out = el('pre', 'background:#000; color:#5f5; border:1px solid #0f0; padding:6px; font-size:12px;' +
+        'white-space:pre-wrap; word-break:break-all; max-height:240px; overflow:auto; margin:6px 0; text-indent:0;');
+    out.textContent = '(output appears here)';
+
+    function showOut(ok, text, logs) {
+        out.style.color = ok ? '#5f5' : '#f55';
+        out.textContent = (logs.length ? logs.join('\n') + '\n' : '') + (ok ? '→ ' : '✗ ') + text;
+    }
+    function compile(src) {
+        var Ctor = AsyncFn || Function;
+        try {
+            return Ctor('Q', 'state', 'engine', 'game', 'window', 'log', 'return (' + src + '\n);');
+        } catch (e1) {
+            return Ctor('Q', 'state', 'engine', 'game', 'window', 'log', src);
+        }
+    }
+    function run(src) {
+        var logs = [];
+        function log() {
+            logs.push(Array.prototype.slice.call(arguments).map(function(a) {
+                return typeof a === 'string' ? a : fmt(a);
+            }).join(' '));
+        }
+        var fn;
+        try { fn = compile(src); } catch (e) { showOut(false, 'SyntaxError: ' + e.message, logs); return; }
+        var origLog = console.log;
+        console.log = function() { log.apply(null, arguments); origLog.apply(console, arguments); };
+        var res;
+        try {
+            res = fn.call(window, engine.state.qualities, engine.state, engine, engine.game, window, log);
+        } catch (e) {
+            console.log = origLog;
+            showOut(false, e.name + ': ' + e.message, logs);
+            return;
+        }
+        console.log = origLog;
+        Promise.resolve(res).then(function(v) {
+            showOut(true, fmt(v), logs);
+            refreshUI();
+        }, function(e) {
+            showOut(false, String(e && e.message ? e.message : e), logs);
+        });
+    }
+    code.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(code.value); }
+    });
+
+    var runBtn = el('button', btnCss, 'Run');
+    runBtn.addEventListener('click', function() { run(code.value); });
+    var clearBtn = el('button', btnCss, 'Clear');
+    clearBtn.addEventListener('click', function() { code.value = ''; out.textContent = '(output appears here)'; out.style.color = '#5f5'; });
+    var exSel = el('select', inputCss + 'max-width:170px;');
+    var ex0 = el('option', '', '— examples —'); ex0.value = ''; exSel.appendChild(ex0);
+    Object.keys(EXAMPLES).forEach(function(k) { var o = el('option', '', k); o.value = k; exSel.appendChild(o); });
+    exSel.addEventListener('change', function() {
+        if (exSel.value) code.value = EXAMPLES[exSel.value];
+        exSel.value = '';
+    });
+    consoleBox.appendChild(runBtn);
+    consoleBox.appendChild(clearBtn);
+    consoleBox.appendChild(exSel);
+    consoleBox.appendChild(el('div', 'font-size:11px; color:#888;', 'Ctrl+Enter also runs. Awaits are allowed.'));
+    consoleBox.appendChild(out);
+
+    // snippets
+    consoleBox.appendChild(label('Saved snippets (kept in this browser)'));
+    var snipName = el('input', inputCss + 'width:150px;');
+    snipName.placeholder = 'snippet name';
+    var snipSel = el('select', inputCss + 'max-width:190px;');
+    var snipStatus = statusLine();
+    function refreshSnips() {
+        snipSel.innerHTML = '';
+        var names = Object.keys(lsGet()).sort();
+        var o0 = el('option', '', names.length ? '— saved snippets —' : '(none saved)');
+        o0.value = '';
+        snipSel.appendChild(o0);
+        names.forEach(function(n) { var o = el('option', '', n); o.value = n; snipSel.appendChild(o); });
+    }
+    var snipSave = el('button', btnCss, 'Save');
+    snipSave.addEventListener('click', function() {
+        var n = snipName.value.trim();
+        if (!n) { say(snipStatus, false, 'Give the snippet a name first'); return; }
+        var s = lsGet();
+        s[n] = code.value;
+        if (!lsSet(s)) { say(snipStatus, false, 'Browser storage is unavailable or full'); return; }
+        refreshSnips();
+        snipSel.value = n;
+        say(snipStatus, true, 'Saved "' + n + '"');
+    });
+    var snipLoad = el('button', btnCss, 'Load');
+    snipLoad.addEventListener('click', function() {
+        var n = snipSel.value;
+        if (!n) return;
+        var s = lsGet();
+        if (s[n] === undefined) { say(snipStatus, false, 'Not found'); return; }
+        code.value = s[n];
+        snipName.value = n;
+        say(snipStatus, true, 'Loaded "' + n + '"');
+    });
+    var snipDel = el('button', warnCss, 'Delete');
+    snipDel.addEventListener('click', function() {
+        var n = snipSel.value;
+        if (!n) return;
+        var s = lsGet();
+        delete s[n];
+        lsSet(s);
+        refreshSnips();
+        say(snipStatus, true, 'Deleted "' + n + '"');
+    });
+    consoleBox.appendChild(snipName);
+    consoleBox.appendChild(snipSave);
+    consoleBox.appendChild(el('br'));
+    consoleBox.appendChild(snipSel);
+    consoleBox.appendChild(snipLoad);
+    consoleBox.appendChild(snipDel);
+    consoleBox.appendChild(snipStatus);
+    refreshSnips();
+
+    // =================================================================
+    // SCENE EDITOR
+    // =================================================================
+    var cur = { id: null };
+    function sc() { return cur.id ? engine.game.scenes[cur.id] : null; }
+
+    function kindOf(v) {
+        if (typeof v === 'function') return 'fn';
+        if (typeof v === 'string') return 'str';
+        if (typeof v === 'number' || typeof v === 'boolean') return 'prim';
+        if (v === null || v === undefined) return 'json';
+        if (typeof v === 'object') {
+            try { JSON.stringify(v); return 'json'; } catch (e) { return 'ro'; }
+        }
+        return 'ro';
+    }
+    function fnParams(f) {
+        var m = f.toString().match(/^[^(]*\(([^)]*)\)/);
+        var p = m ? m[1].split(',').map(function(s) { return s.trim(); }).filter(Boolean) : [];
+        return p.length ? p : ['Q'];
+    }
+    function valueToText(v) {
+        var kind = kindOf(v);
+        if (kind === 'fn') {
+            var s = v.toString();
+            var m = s.match(/^[^{]*\{([\s\S]*)\}\s*$/);
+            return m ? m[1].replace(/^\n+|\s+$/g, '') : s;
+        }
+        if (kind === 'str') return v;
+        if (kind === 'ro') return '(not editable: contains circular references)';
+        if (v === undefined) return 'undefined';
+        return JSON.stringify(v, null, 2);
+    }
+    function parseFieldText(kind, orig, text) {
+        if (kind === 'fn') return Function.apply(null, fnParams(orig).concat([text]));
+        if (kind === 'str') return text;
+        if (kind === 'prim') {
+            if (typeof orig === 'number') {
+                var n = Number(text);
+                if (text.trim() === '' || isNaN(n)) throw new Error('Not a number');
+                return n;
+            }
+            var t = text.trim();
+            if (t === 'true') return true;
+            if (t === 'false') return false;
+            throw new Error('Use true or false');
+        }
+        if (text.trim() === 'undefined') return undefined;
+        return JSON.parse(text);
+    }
+    function kebab(k) { return k.replace(/([A-Z])/g, function(m) { return '-' + m.toLowerCase(); }); }
+
+    function backup(id, k) {
+        var key = id + '|' + k;
+        if (Object.prototype.hasOwnProperty.call(D.codeLabBackup, key)) return;
+        var s = engine.game.scenes[id];
+        D.codeLabBackup[key] = {
+            had: Object.prototype.hasOwnProperty.call(s, k),
+            v: clone(s[k])
+        };
+    }
+    function markEdited(id, k) {
+        D.codeLabEdits[id] = D.codeLabEdits[id] || {};
+        D.codeLabEdits[id][k] = true;
+    }
+    function restoreKey(id, k) {
+        var key = id + '|' + k;
+        var rec = D.codeLabBackup[key];
+        var s = engine.game.scenes[id];
+        if (rec && s) {
+            if (rec.had) s[k] = rec.v; else delete s[k];
+        }
+        delete D.codeLabBackup[key];
+        if (D.codeLabEdits[id]) {
+            delete D.codeLabEdits[id][k];
+            if (!Object.keys(D.codeLabEdits[id]).length) delete D.codeLabEdits[id];
+        }
+    }
+    // Returns an error message if the scene's content no longer renders, else null.
+    function renderCheck(scene) {
+        if (!engine._makeDisplayContent || !D.contentToHTML) return null;
+        try {
+            var dc = engine._makeDisplayContent(scene.content, true);
+            D.contentToHTML.convert(dc);
+            return null;
+        } catch (e) { return e.message; }
+    }
+    function extractText(node, out2, depth) {
+        if (depth > 40) return;
+        if (typeof node === 'string') { out2.push(node); return; }
+        if (Array.isArray(node)) { node.forEach(function(n) { extractText(n, out2, depth + 1); }); return; }
+        if (node && typeof node === 'object') {
+            Object.keys(node).forEach(function(k) {
+                if (k === 'type' || k === 'id') return;
+                extractText(node[k], out2, depth + 1);
+            });
+        }
+    }
+    // Count (dry) or replace every occurrence of `find` in all strings of a tree.
+    function walkStrings(node, find, rep, dry, depth) {
+        var n = 0, i, k, c;
+        if (depth > 40) return 0;
+        if (Array.isArray(node)) {
+            for (i = 0; i < node.length; i++) {
+                if (typeof node[i] === 'string') {
+                    c = node[i].split(find).length - 1;
+                    if (c) { n += c; if (!dry) node[i] = node[i].split(find).join(rep); }
+                } else if (node[i] && typeof node[i] === 'object') {
+                    n += walkStrings(node[i], find, rep, dry, depth + 1);
+                }
+            }
+        } else if (node && typeof node === 'object') {
+            for (k in node) {
+                if (!Object.prototype.hasOwnProperty.call(node, k)) continue;
+                if (typeof node[k] === 'string') {
+                    c = node[k].split(find).length - 1;
+                    if (c) { n += c; if (!dry) node[k] = node[k].split(find).join(rep); }
+                } else if (node[k] && typeof node[k] === 'object') {
+                    n += walkStrings(node[k], find, rep, dry, depth + 1);
+                }
+            }
+        }
+        return n;
+    }
+
+    sceneBox.appendChild(label('Scene'));
+    var sceneIn = el('input', inputCss + 'width:62%;');
+    sceneIn.placeholder = 'scene id (start typing to search)';
+    sceneIn.setAttribute('list', 'codelab-scenes');
+    sceneIn.setAttribute('autocapitalize', 'off');
+    var dl = el('datalist');
+    dl.id = 'codelab-scenes';
+    Object.keys(engine.game.scenes).sort().slice(0, 6000).forEach(function(id) {
+        var o = document.createElement('option');
+        o.value = id;
+        dl.appendChild(o);
+    });
+    var loadBtn = el('button', btnCss, 'Open');
+    var goBtn = el('button', btnCss, 'Go to scene');
+    var sceneStatus = statusLine();
+    var info = el('div', 'font-size:12px; color:#5ff; word-break:break-all; margin:4px 0;');
+    sceneBox.appendChild(sceneIn);
+    sceneBox.appendChild(dl);
+    sceneBox.appendChild(loadBtn);
+    sceneBox.appendChild(goBtn);
+    sceneBox.appendChild(info);
+
+    // field editor
+    sceneBox.appendChild(label('Field'));
+    var fieldSel = el('select', inputCss + 'max-width:100%;');
+    var valArea = area(190);
+    var fieldBtns = el('div');
+    var saveBtn = el('button', btnCss, 'Save field');
+    var saveGoBtn = el('button', btnCss, 'Save + reload scene');
+    var revFieldBtn = el('button', warnCss, 'Revert field');
+    var revSceneBtn = el('button', warnCss, 'Revert scene');
+    fieldBtns.appendChild(saveBtn);
+    fieldBtns.appendChild(saveGoBtn);
+    fieldBtns.appendChild(revFieldBtn);
+    fieldBtns.appendChild(revSceneBtn);
+    sceneBox.appendChild(fieldSel);
+    sceneBox.appendChild(valArea);
+    sceneBox.appendChild(fieldBtns);
+    sceneBox.appendChild(el('div', 'font-size:11px; color:#888;',
+        'Code fields (onArrival, onDisplay, ...) are edited as function bodies. Reloading a scene re-runs its on-arrival code.'));
+    sceneBox.appendChild(sceneStatus);
+
+    // text preview
+    sceneBox.appendChild(label('Readable text of this scene'));
+    var preview = el('pre', 'background:#000; color:#ccc; border:1px solid #444; padding:6px; font-size:12px;' +
+        'white-space:pre-wrap; max-height:140px; overflow:auto; margin:0; text-indent:0;');
+    sceneBox.appendChild(preview);
+
+    // find & replace
+    sceneBox.appendChild(label('Find & replace text'));
+    var findIn = el('input', inputCss + 'width:44%;');
+    findIn.placeholder = 'find';
+    var repIn = el('input', inputCss + 'width:44%; margin-left:6px;');
+    repIn.placeholder = 'replace with';
+    var frStatus = statusLine();
+    var frHere = el('button', btnCss, 'This scene');
+    var frAll = el('button', warnCss, 'All scenes');
+    sceneBox.appendChild(findIn);
+    sceneBox.appendChild(repIn);
+    sceneBox.appendChild(el('br'));
+    sceneBox.appendChild(frHere);
+    sceneBox.appendChild(frAll);
+    sceneBox.appendChild(el('div', 'font-size:11px; color:#888;',
+        'Changes every matching string in content, title and subtitle. Content edits are checked by rendering the scene, and rejected if it breaks.'));
+    sceneBox.appendChild(frStatus);
+
+    // append paragraph
+    sceneBox.appendChild(label('Append a paragraph to this scene'));
+    var paraArea = area(70);
+    paraArea.style.whiteSpace = 'pre-wrap';
+    var paraBtn = el('button', btnCss, 'Append paragraph');
+    var paraStatus = statusLine();
+    sceneBox.appendChild(paraArea);
+    sceneBox.appendChild(paraBtn);
+    sceneBox.appendChild(paraStatus);
+
+    // new field
+    sceneBox.appendChild(label('Add a field to this scene'));
+    var nfKey = el('input', inputCss + 'width:40%;');
+    nfKey.placeholder = 'e.g. onArrival';
+    var nfType = el('select', inputCss + 'margin-left:6px;');
+    [['code', 'code'], ['text', 'text'], ['number', 'number'], ['json', 'json']].forEach(function(p) {
+        var o = el('option', '', p[0]); o.value = p[1]; nfType.appendChild(o);
+    });
+    var nfBtn = el('button', btnCss, 'Add');
+    var nfStatus = statusLine();
+    sceneBox.appendChild(nfKey);
+    sceneBox.appendChild(nfType);
+    sceneBox.appendChild(nfBtn);
+    sceneBox.appendChild(nfStatus);
+
+    // duplicate / delete
+    sceneBox.appendChild(label('Duplicate this scene as a new one'));
+    var dupIn = el('input', inputCss + 'width:55%;');
+    dupIn.placeholder = 'new scene id';
+    var dupBtn = el('button', btnCss, 'Duplicate');
+    var delBtn = el('button', warnCss, 'Delete (duplicates only)');
+    var dupStatus = statusLine();
+    sceneBox.appendChild(dupIn);
+    sceneBox.appendChild(dupBtn);
+    sceneBox.appendChild(delBtn);
+    sceneBox.appendChild(dupStatus);
+
+    // export
+    sceneBox.appendChild(label('Export your edits'));
+    var expBtn = el('button', btnCss, 'Build export');
+    var copyBtn = el('button', btnCss, 'Copy');
+    var expArea = area(150);
+    expArea.readOnly = true;
+    var expStatus = statusLine();
+    sceneBox.appendChild(expBtn);
+    sceneBox.appendChild(copyBtn);
+    sceneBox.appendChild(expArea);
+    sceneBox.appendChild(el('div', 'font-size:11px; color:#888;',
+        'Live edits cannot be written into your .dry files. This lists what changed so you can copy it over by hand. Structured content is exported as JSON.'));
+    sceneBox.appendChild(expStatus);
+
+    // ── scene editor logic ──
+    function fieldLabel(k, v) {
+        var edited = D.codeLabEdits[cur.id] && D.codeLabEdits[cur.id][k];
+        return k + '  [' + kindOf(v) + ']' + (edited ? '  *edited*' : '');
+    }
+    function refreshInfo() {
+        var s = sc();
+        if (!s) { info.textContent = ''; preview.textContent = ''; return; }
+        var edits = D.codeLabEdits[cur.id] ? Object.keys(D.codeLabEdits[cur.id]) : [];
+        info.textContent = cur.id + ' · ' + Object.keys(s).length + ' fields' +
+            (D.codeLabCreated[cur.id] ? ' · created by you' : '') +
+            (edits.length ? ' · edited: ' + edits.join(', ') : '');
+        var parts = [];
+        if (typeof s.title === 'string') parts.push('# ' + s.title);
+        extractText(s.content, parts, 0);
+        var txt = parts.join('\n');
+        preview.textContent = txt.length > 1500 ? txt.slice(0, 1500) + ' …' : (txt || '(no text found)');
+    }
+    function loadField() {
+        var s = sc();
+        if (!s || !fieldSel.value) { valArea.value = ''; return; }
+        valArea.value = valueToText(s[fieldSel.value]);
+    }
+    function buildFieldSelect(selectKey) {
+        fieldSel.innerHTML = '';
+        var s = sc();
+        if (!s) return;
+        Object.keys(s).forEach(function(k) {
+            var o = el('option', '', fieldLabel(k, s[k]));
+            o.value = k;
+            fieldSel.appendChild(o);
+        });
+        if (selectKey && Object.prototype.hasOwnProperty.call(s, selectKey)) fieldSel.value = selectKey;
+        else if (Object.prototype.hasOwnProperty.call(s, 'content')) fieldSel.value = 'content';
+        loadField();
+    }
+    function refreshAll(selectKey) {
+        refreshInfo();
+        buildFieldSelect(selectKey || fieldSel.value);
+    }
+    function openScene(id) {
+        id = (id || '').trim();
+        if (!id || !engine.game.scenes[id]) { say(sceneStatus, false, 'No such scene: "' + id + '"'); return false; }
+        cur.id = id;
+        refreshAll('content');
+        say(sceneStatus, true, 'Opened ' + id);
+        return true;
+    }
+    function needScene(node) {
+        if (!sc()) { say(node, false, 'Open a scene first'); return false; }
+        return true;
+    }
+
+    loadBtn.addEventListener('click', function() { openScene(sceneIn.value); });
+    sceneIn.addEventListener('keydown', function(e) { if (e.key === 'Enter') openScene(sceneIn.value); });
+    goBtn.addEventListener('click', function() {
+        if (!needScene(sceneStatus)) return;
+        engine.goToScene(cur.id);
+    });
+    fieldSel.addEventListener('change', loadField);
+
+    function saveField(reload) {
+        if (!needScene(sceneStatus)) return;
+        var s = sc(), k = fieldSel.value;
+        if (!k) { say(sceneStatus, false, 'No field selected'); return; }
+        var orig = s[k], kind = kindOf(orig);
+        if (kind === 'ro') { say(sceneStatus, false, 'This field cannot be edited'); return; }
+        var nv;
+        try { nv = parseFieldText(kind, orig, valArea.value); }
+        catch (e) { say(sceneStatus, false, 'Could not parse: ' + e.message); return; }
+        backup(cur.id, k);
+        s[k] = nv;
+        if (k === 'content') {
+            var err = renderCheck(s);
+            if (err) {
+                s[k] = orig;
+                say(sceneStatus, false, 'Scene would not render, edit rejected: ' + err);
+                return;
+            }
+        }
+        markEdited(cur.id, k);
+        refreshAll(k);
+        say(sceneStatus, true, 'Saved ' + k + ' on ' + cur.id);
+        if (reload) engine.goToScene(cur.id);
+    }
+    saveBtn.addEventListener('click', function() { saveField(false); });
+    saveGoBtn.addEventListener('click', function() { saveField(true); });
+
+    revFieldBtn.addEventListener('click', function() {
+        if (!needScene(sceneStatus)) return;
+        var k = fieldSel.value;
+        if (!D.codeLabBackup[cur.id + '|' + k]) { say(sceneStatus, false, 'Nothing to revert for ' + k); return; }
+        restoreKey(cur.id, k);
+        refreshAll(k);
+        say(sceneStatus, true, 'Reverted ' + k);
+    });
+    revSceneBtn.addEventListener('click', function() {
+        if (!needScene(sceneStatus)) return;
+        var prefix = cur.id + '|', n = 0;
+        Object.keys(D.codeLabBackup).forEach(function(key) {
+            if (key.indexOf(prefix) === 0) { restoreKey(cur.id, key.slice(prefix.length)); n++; }
+        });
+        refreshAll();
+        say(sceneStatus, true, n ? 'Reverted ' + n + ' field(s)' : 'Nothing to revert');
+    });
+
+    // find & replace
+    function replaceInScene(id, find, rep) {
+        var s = engine.game.scenes[id], total = 0;
+        ['content', 'title', 'subtitle'].forEach(function(k) {
+            if (!Object.prototype.hasOwnProperty.call(s, k)) return;
+            var v = s[k], c;
+            if (typeof v === 'string') {
+                c = v.split(find).length - 1;
+                if (!c) return;
+                backup(id, k);
+                s[k] = v.split(find).join(rep);
+            } else if (v && typeof v === 'object') {
+                c = walkStrings(v, find, rep, true, 0);
+                if (!c) return;
+                backup(id, k);
+                walkStrings(v, find, rep, false, 0);
+                if (k === 'content' && renderCheck(s)) {
+                    restoreKey(id, k);
+                    return;
+                }
+            } else { return; }
+            markEdited(id, k);
+            total += c;
+        });
+        return total;
+    }
+    frHere.addEventListener('click', function() {
+        if (!needScene(frStatus)) return;
+        if (!findIn.value) { say(frStatus, false, 'Type something to find'); return; }
+        var n = replaceInScene(cur.id, findIn.value, repIn.value);
+        refreshAll();
+        say(frStatus, n > 0, n ? 'Replaced ' + n + ' occurrence(s) in ' + cur.id : 'No matches in this scene (or the edit was rejected)');
+    });
+    frAll.addEventListener('click', function() {
+        if (!findIn.value) { say(frStatus, false, 'Type something to find'); return; }
+        var ids = Object.keys(engine.game.scenes), n = 0, scenes = 0;
+        ids.forEach(function(id) {
+            var c = replaceInScene(id, findIn.value, repIn.value);
+            if (c) { n += c; scenes++; }
+        });
+        if (cur.id) refreshAll();
+        say(frStatus, n > 0, n ? 'Replaced ' + n + ' occurrence(s) across ' + scenes + ' scene(s)' : 'No matches anywhere');
+    });
+
+    // append paragraph
+    function collectParas(node, parent, found, depth) {
+        if (depth > 40 || !node || typeof node !== 'object') return;
+        if (!Array.isArray(node) && typeof node.type === 'string' &&
+            node.type.toLowerCase().indexOf('paragraph') !== -1 && Array.isArray(parent)) {
+            found.push({ node: node, parent: parent });
+        }
+        Object.keys(node).forEach(function(k) { collectParas(node[k], node, found, depth + 1); });
+    }
+    function setTexts(node, text, st) {
+        Object.keys(node).forEach(function(k) {
+            if (k === 'type' || k === 'id') return;
+            if (typeof node[k] === 'string') {
+                node[k] = st.done ? '' : text;
+                st.done = true;
+            } else if (node[k] && typeof node[k] === 'object') {
+                setTexts(node[k], text, st);
+            }
+        });
+    }
+    paraBtn.addEventListener('click', function() {
+        if (!needScene(paraStatus)) return;
+        var s = sc(), text = paraArea.value.trim();
+        if (!text) { say(paraStatus, false, 'Write some text first'); return; }
+        if (!s.content || typeof s.content !== 'object') { say(paraStatus, false, 'This scene has no structured content'); return; }
+        backup(cur.id, 'content');
+        var found = [];
+        collectParas(s.content, null, found, 0);
+        if (found.length) {
+            var last = found[found.length - 1];
+            var copy = JSON.parse(JSON.stringify(last.node));
+            setTexts(copy, text, { done: false });
+            last.parent.splice(last.parent.indexOf(last.node) + 1, 0, copy);
+        } else if (Array.isArray(s.content) && s.content.length &&
+                   s.content.every(function(x) { return typeof x === 'string'; })) {
+            s.content.push(text);
+        } else {
+            restoreKey(cur.id, 'content');
+            say(paraStatus, false, 'Could not find a paragraph pattern to copy. Edit the content field as JSON instead.');
+            return;
+        }
+        var err = renderCheck(s);
+        if (err) {
+            restoreKey(cur.id, 'content');
+            say(paraStatus, false, 'Scene would not render, rejected: ' + err);
+            return;
+        }
+        markEdited(cur.id, 'content');
+        refreshAll('content');
+        paraArea.value = '';
+        say(paraStatus, true, 'Appended. Use "Go to scene" or Save + reload to see it.');
+    });
+
+    // add field
+    nfBtn.addEventListener('click', function() {
+        if (!needScene(nfStatus)) return;
+        var k = nfKey.value.trim(), s = sc();
+        if (!/^[A-Za-z_$][\w$]*$/.test(k)) { say(nfStatus, false, 'Use a plain name like onArrival'); return; }
+        if (Object.prototype.hasOwnProperty.call(s, k)) { say(nfStatus, false, k + ' already exists. Pick it in the Field list.'); return; }
+        var t = nfType.value;
+        backup(cur.id, k);
+        s[k] = t === 'code' ? new Function('Q', '') : t === 'text' ? '' : t === 'number' ? 0 : null;
+        markEdited(cur.id, k);
+        refreshAll(k);
+        say(nfStatus, true, 'Added ' + k + '. Edit it above, then Save field.');
+    });
+
+    // duplicate / delete
+    dupBtn.addEventListener('click', function() {
+        if (!needScene(dupStatus)) return;
+        var nid = dupIn.value.trim();
+        if (!nid) { say(dupStatus, false, 'Give the new scene an id'); return; }
+        if (engine.game.scenes[nid]) { say(dupStatus, false, nid + ' already exists'); return; }
+        var src = sc();
+        var copy = Object.create(Object.getPrototypeOf(src));
+        Object.keys(src).forEach(function(k) { copy[k] = clone(src[k]); });
+        copy.id = nid;
+        engine.game.scenes[nid] = copy;
+        D.codeLabCreated[nid] = true;
+        D.codeLabEdits[nid] = {};
+        Object.keys(copy).forEach(function(k) { D.codeLabEdits[nid][k] = true; });
+        var o = document.createElement('option');
+        o.value = nid;
+        dl.appendChild(o);
+        cur.id = nid;
+        sceneIn.value = nid;
+        refreshAll('content');
+        say(dupStatus, true, 'Created ' + nid + ' and opened it. Edit it, then Go to scene.');
+    });
+    delBtn.addEventListener('click', function() {
+        if (!needScene(dupStatus)) return;
+        if (!D.codeLabCreated[cur.id]) { say(dupStatus, false, 'Only scenes created here can be deleted'); return; }
+        var gone = cur.id;
+        delete engine.game.scenes[gone];
+        delete D.codeLabCreated[gone];
+        delete D.codeLabEdits[gone];
+        cur.id = null;
+        refreshAll();
+        say(dupStatus, true, 'Deleted ' + gone);
+    });
+
+    // export
+    expBtn.addEventListener('click', function() {
+        var lines = [];
+        Object.keys(D.codeLabEdits).forEach(function(id) {
+            var s = engine.game.scenes[id];
+            if (!s) return;
+            lines.push('@' + id);
+            Object.keys(D.codeLabEdits[id]).forEach(function(k) {
+                var v = s[k], kk = kebab(k), kind = kindOf(v);
+                if (kind === 'fn') {
+                    lines.push(kk + ': {' + '!');
+                    lines.push(valueToText(v));
+                    lines.push('!' + '}');
+                } else if (kind === 'str') {
+                    lines.push(kk + ': ' + v.replace(/\n/g, ' '));
+                } else if (kind === 'prim') {
+                    lines.push(kk + ': ' + v);
+                } else {
+                    lines.push('# ' + k + ' is structured data, shown as JSON (not .dry syntax):');
+                    lines.push('# ' + JSON.stringify(v));
+                }
+            });
+            lines.push('');
+        });
+        expArea.value = lines.length ? lines.join('\n') : '(no edits yet)';
+        say(expStatus, true, lines.length ? 'Built export for ' + Object.keys(D.codeLabEdits).length + ' scene(s)' : 'No edits to export');
+    });
+    copyBtn.addEventListener('click', function() {
+        expArea.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        if (!ok && navigator.clipboard) {
+            navigator.clipboard.writeText(expArea.value).then(function() { say(expStatus, true, 'Copied'); },
+                function() { say(expStatus, false, 'Copy failed: select the text and copy by hand'); });
+            return;
+        }
+        say(expStatus, ok, ok ? 'Copied' : 'Copy failed: select the text and copy by hand');
+    });
+
+    showTab('c');
+};
+}
+
+window.dendryUI.injectCodeLab();
+!}
+
+= Code lab: run JavaScript and edit scenes while the game is running.
+
+{!<div id="code-lab"></div>!}
+
+- @technical: Back
+
