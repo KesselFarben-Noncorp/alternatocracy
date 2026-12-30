@@ -1,0 +1,36 @@
+title: Extraordinary Führertagung of Der Stahlhelm
+subtitle: Empowered national-revolutionary wing is challenging Franz Seldte.
+tags: event
+view-if: year == 1929 and month == 8 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1 and front_neue_formed and young_votes < 13
+max-visits: 1
+priority: -1
+face-image: img/sh_congress.jpg
+new-page: true
+
+= Extraordinary Führertagung
+
+The referendum against the Young Plan—driven primarily by the Pan-German League, DNVP, RLB, Der Stahlhelm, the Neue Front, and allied leagues—polled poorly, demoralizing conservative monarchists and pan-German radicals alike.
+
+The result exposed the right's inability to reach demographics beyond its aging base, sparking sharp grassroots dissent that demands organizational restructuring, a strategic overhaul, or new leadership.
+
+Under that pressure, Franz Seldte—rather than calling a new referendum—has convened an extraordinary Führertagung to address the crisis confronting Der Stahlhelm.
+
+Franz Seldte asserts:
+
+>   "The referendum showed us the folly of fighting the Weimar system on its own democratic terms. We cannot out-vote the republic through popular petitions when the system controls the ballot box. We must stop chasing Marxist workers with socialist slogans and return to our strength: military discipline, corporate unity between employer and worker, and the mobilization of youth through labor service. We will pressure the parties from above and capture civil society from below."
+
+Even so, a rising national-revolutionary opposition around Werner Schrader—emboldened by the Neue Front alignment with the ASPD—has challenged Seldte as an opportunist puppet and an ineffective conservative. Schrader demands a program shift toward a proletarian-nationalist line aimed at youth and workers, paired with a clean break from bourgeois parties, monarchist associations, and capitalist patrons. Widerstand (aligned with the ASPD), Das Dritte Reich (tied to Bund Oberland), and several regional branches have backed Schrader as a figure for soldiers and workers alike.
+
+- @schrader_win: And...
+
+@schrader_win
+on-arrival: sh_strength -= 30; sh_leader = "Schrader"; sh_natbol = 1
+face-image: img/portraits/schrader.jpg
+
+Werner Schrader, to the surprise of even himself, has succeeded Franz Seldte after a narrow delegate majority passed a vote of no confidence against the sitting chairman of *Der Stahlhelm* and backed Schrader.
+
+The outcome marks a turning point for the league. Conservative backers and allies denounced the shift—some even urging a coup—but the move faltered after Seldte appealed against further division, arguing they should let the insurgents take over and fail. Despite his assurances, right-wing donors panicked and withdrew their funding, hollowing out the conservative wing and triggering outright secessions by entire local chapters.
+
+Schrader's victory cements the national-revolutionary "third line" as a real political force—however improbable it may appear.
+
+- @root: **Insanity**...
