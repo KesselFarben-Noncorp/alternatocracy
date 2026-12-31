@@ -3,6 +3,7 @@ subtitle: ASPD, Industry and Socialist Stronghold
 tags: regional_affairs
 is-card: true
 card-image: img/saxony.jpg
+face-image: img/saxony_1.jpg
 new-page: true
 priority: 0
 view-if: saxony_timer <= 0
@@ -12,12 +13,54 @@ on-arrival: saxony_timer = 6
 
 In the "Red Kingdom" of Saxony, Social Democracy remains deeply fractured. While Max Heldt's breakaway ASPD governs alongside bourgeois parties in Dresden, our own state organization is dominated by its uncompromising left wing—leaving us squeezed between Communist agitation in the factories and a hostile middle class.
 
-- @negotiate_asdp: Attempt to negotiate with ASPD.
-- @assault_aspd: Attack ASPD and their policies.
-- @reunify_aspd: Reunify with ASPD.
+- @negotiate_asdp: Our reformist wing attempts to negotiate with ASPD, our splinter party.
+- @assault_aspd: Our left wing remains opposed to ASPD's presence and attacks them as "opportunists".
+- @reunify_aspd: Initiate the process of reunification with ASPD.
+- @kpo
+- @unemp_programm
+- @counter_prop
+- @agrar
 - @return: We shall not do anything here.
 - @easy_discard
 - @cancel_advisor_action
+
+@kpo
+title: Work with Paul Böttcher of KPO in order to influence KPD's internal politics.
+view-if: spd_left
+subtitle: Paul Böttcher rejects the Stalinized Thälmann leadership in Berlin and seeks to get KPO to participate in trade unions.
+on-arrival: saxony_timer = 16; communist_coalition += 1 if not kpo_bonus; kpo_bonus = 1; kpd_relation += 2; left_strength += 4; reformist_dissent += 6; kpo_points += 1
+
+Our left-wing co-operates closely with Paul Böttcher in informal terms, bringing communists and our grassroots closer.
+
+@agrar
+title: We should face the issues of small landowners.
+subtitle: **Implementation of Peasant Land Improvement (** **Melioration** **) and Agrarian Credit Support**
+view-if: rural_farmers_spd < 25
+choose-if: not spd_left and not spd_centrist
+unavailable-subtitle: Our ideological base are **workers**, small owners are likely to not receive us well and we likewise don't care about them.
+on-arrival: saxony_timer = 12; rural_farmers_spd += 2; rural_farmers_nsdap -= 1; reformist_strength += 3; left_dissent += 2
+
+WE begun executing land improvement projects in Großenhain and offering agricultural credit assistance to prevent rural smallholders from defecting to the *Sächsisches Landvolk* (SLV) or NSDAP.
+
+@counter_prop
+title: Counter-Mobilization in Southwestern Upland Districts (Vogtland and Erzgebirge)
+subtitle: NSDAP has expanded their base amongst cottage-industry and textile towns. (-0.5 resources)
+view-if: workers_nsdap > 5
+on-arrival: saxony_timer = 10; workers_prime_nsdap -= 1; workers_pensioners_nsdap -= 2; workers_youth_nsdap -= 1 if not youth_crisis; workers_spd += 1.5; resources -= 0.5
+
+Regional SPD leadership has deployed specialized campaign speakers and literature to counter working class voter erosion towards NSDAP. 
+
+@unemp_programm
+title: Legislation of the Emergency Job Creation Program (**Arbeitsbeschaffungsprogramm**)
+subtitle: Black Thursday necessitates these measures.
+view-if: black_thursday_seen
+max-visits: 1
+on-arrival: saxony_timer = 14; unemployed -= 0.1; unemployed_spd += 1; workers_youth_unemployed_spd += 3; workers_prime_unemployed_spd += 2; {!
+Q.unemployment_exposure.workers_youth -= 0.3;
+Q.unemployment_exposure.workers_prime -= 0.3;
+!}
+
+The SPD Landtag delegation, working alongside ADGB trade union leader Karl Arndt, drafted and passed state public works legislation allocating funds for 30,000 annual housing units, dam construction (Gottleuba, Müglitztal, Lehnmühle), river engineering, and industrial subsidies.
 
 @negotiate_asdp
 choose-if: not spd_left and not spd_centrist and reformist_strength >= 30
