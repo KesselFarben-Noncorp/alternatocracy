@@ -8,15 +8,13 @@ max-visits: 1
 
 = Young German Order at a Crossroads
 
-<figure class="face-figure" style="margin: 0; width: 100%;">
+<figure style="float: none; display: block; width: 100%; box-sizing: border-box; margin: 0 0 1em 0; padding: 6px; background: #fff; border: 1px solid #c9c3b8; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);">
   <img
-    class="face-img"
     src="img/jungdo_congress.jpg"
     alt=""
-    style="--w: 100%; --h: 260px; --pos: center; width: var(--w); height: var(--h); max-height: 260px; object-fit: cover; object-position: var(--pos); display: block;"
+    style="display: block; width: 100%; height: 260px; max-height: 260px; object-fit: cover; object-position: center;"
   >
 </figure>
-
 
 The Young German Order, a moderate national-liberal paramilitary organization led by the capable Grandmaster Artur Mahraun—a veteran of the Great War and participant in the early Weimar turmoil—is facing the question of its future direction in the wake of the recent May elections, which dealt a considerable defeat to the bourgeois right. This has urged the Order to finally break out of its passive existence and decide its path once and for all.
 
