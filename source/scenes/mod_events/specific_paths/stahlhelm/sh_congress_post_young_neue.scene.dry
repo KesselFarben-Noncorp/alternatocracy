@@ -1,7 +1,7 @@
 title: Extraordinary Führertagung of Der Stahlhelm
 subtitle: Empowered national-revolutionary wing is challenging Franz Seldte.
 tags: event
-view-if: year == 1929 and month == 8 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1 and front_neue_formed and young_votes < 13
+view-if: year == 1929 and month == 10 and aspd_ideology = "Proletarian Nationalism" and stahlhelm_status = 1 and front_neue_formed and young_votes < 13
 max-visits: 1
 priority: -1
 face-image: img/sh_congress.jpg

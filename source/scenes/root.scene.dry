@@ -35,6 +35,8 @@ Q.dnvp_cn_str = 250;
 Q.dnvp_cs_str = 70;
 Q.dnvp_hug_str = 50;
 Q.dnvp_yc_str = 20;
+Q.dvp_left = 300;
+Q.dvp_right = 200;
 
 // Market was open prior. Maybe german right can raise tariffs a bit?
 

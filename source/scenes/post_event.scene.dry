@@ -1211,7 +1211,7 @@ function applyFactions() {
     // non year based
 
     if (Q.agricultural_finance > 0) {
-        Q.dnvp_agr_str -= 4 * Q.agricultural_finance
+        Q.dnvp_agr_str -= 4 * Q.agricultural_finance;
     }
     if (Q.pro_consumer > 0) {
         Q.dnvp_cs_str -= 2 * Q.pro_consumer;
@@ -1237,7 +1237,7 @@ function applyFactions() {
         Q.dnvp_hug_str -= 5;
         Q.dnvp_cs_str += 4;
         Q.dnvp_cn_str += 2;
-        Q.dnvp_yc_str += 6
+        Q.dnvp_yc_str += 6;
         Q.dnvp_agr_str -= 4;
     }
 
@@ -1261,10 +1261,8 @@ function applyFactions() {
         Q.dnvp_yc_str += 3 * Q.civil_servant_salaries;
     }
 
-
     if (Q.welfare < 0) Q.dnvp_cs_str += 3.8 * Math.abs(Q.welfare);
     if (Q.workers_aid < 0) Q.dnvp_cs_str += 1.5 * Math.abs(Q.workers_aid);
-    
 
     if (Q.unions_independent) Q.dnvp_cs_str *= 1.06;
     if (Q.labor_dissent > 30 && !Q.unions_independent) {
@@ -1278,7 +1276,6 @@ function applyFactions() {
     if (Q.spd_reformist) {
         Q.dnvp_cs_str += 3.0;
         Q.dnvp_yc_str += 1.5;
-
     }
     if (Q.spd_left) {
         Q.dnvp_hug_str += 3.0;
@@ -1350,6 +1347,97 @@ function applyFactions() {
                 allocated += nextVal;
             }
         }
+    }
+
+    // ============  DVP  ===============
+
+    if (!Q.dvp_left) Q.dvp_left = 0;
+    if (!Q.dvp_right) Q.dvp_right = 0;
+
+    Q.dvp_left += Q.pro_republic / 60;
+    Q.dvp_right += Q.nationalism / 50;
+
+    // SPD's ideology
+
+    if (Q.spd_reformist) Q.dvp_left += 1.1;
+    if (Q.spd_labor) Q.dvp_right += 2.0;
+    if (Q.spd_left) Q.dvp_right += 2.5;
+
+    // Jungdo
+
+    if (Q.jungdo_direction == 2) Q.dvp_left += 3;
+
+    // Policies
+
+    if (Q.eu) Q.dvp_left += 2.5;
+    if (Q.reparations == -2) Q.dvp_left += 1;
+
+    if (Q.major_curriculum == "democratic") {
+        Q.dvp_left += 1.1;
+    } else if (Q.minor_curriculum == "democratic") {
+        Q.dvp_left += 0.3;
+    }
+
+    if (Q.upper_tax_rates > 0) Q.dvp_right += Q.upper_tax_rates;
+    if (Q.lower_tax_rates > 0) Q.dvp_left += Q.lower_tax_rates / 2;
+    if (Q.welfare < 0) Q.dvp_left += Math.abs(Q.welfare) * 1.1;
+    if (Q.civil_servant_salaries > 0) Q.dvp_left += Q.civil_servant_salaries * 0.9;
+
+    if (Q.left_split) Q.dvp_left += 0.5;
+    if (Q.centrists_resign) Q.dvp_left += 0.2;
+    if (Q.unions_independent) Q.dvp_left += 2.9;
+
+    // Government
+
+    if (Q.dvp_in_government) Q.dvp_left += 0.2;
+    if (Q.dvp_in_government && Q.spd_in_government) {
+        if (Q.dvp_relation > 50) {
+            Q.dvp_left += (Q.dvp_relation - 50) * 0.01;
+        } else if (Q.dvp_relation < 50) {
+            Q.dvp_right += (50 - Q.dvp_relation) * 0.01;
+        }
+    }
+    if (!Q.dvp_in_government && Q.spd_in_government) Q.dvp_right += 2.5;
+    if (Q.dvp_in_government && Q.dnvp_in_government) Q.dvp_right += 1.5;
+
+    // ---- Demographics: who votes DVP shifts the wings (zero-sum, 0 at the start) ----
+    var DVP_DEM_W = {
+        rural_farmers:    { right: 0.85, left: 0.15 },
+        rural_landowners: { right: 0.9,  left: 0.1 },
+        rural_agri:       { right: 0.75, left: 0.25 },
+        old_middle:       { right: 0.75, left: 0.25 },
+        new_middle:       { left: 0.80,  right: 0.20 },
+        workers_youth:    { left: 0.8,   right: 0.2 },
+        workers:          { left: 0.90,  right: 0.10 },
+        catholics:        { left: 0.6,   right: 0.4 }
+    };
+    
+    var dvpDem = { left: 0, right: 0 }, dvpDemTotal = 0;
+    for (var l of leafList()) {
+        var dw = DVP_DEM_W[l.id] || DVP_DEM_W[l.parent];
+        if (!dw) continue;
+        var dm = l.pop * (1 - (Q[l.id + '_unemp_pct'] || 0) / 100) * (Q[l.id + '_dvp_normalized'] || 0) / 100;
+        for (var dk in dw) dvpDem[dk] += dm * dw[dk];
+        dvpDemTotal += dm;
+    }
+    if (dvpDemTotal > 0) {
+        for (var dk in dvpDem) {
+            if (Q['dvp_dem_' + dk] === undefined) Q['dvp_dem_' + dk] = dvpDem[dk] / dvpDemTotal;
+            Q['dvp_' + dk] += 30 * (dvpDem[dk] / dvpDemTotal - Q['dvp_dem_' + dk]);
+        }
+    }
+
+    // Clamp DVP wings to >= 0, then scale down proportionally if total > 500
+    const dvpKeys = ["dvp_left", "dvp_right"];
+    for (const k of dvpKeys) {
+        Q[k] = Math.max(0, Q[k] || 0);
+    }
+
+    const dvpTotal = dvpKeys.reduce((sum, k) => sum + Q[k], 0);
+    if (dvpTotal > 500) {
+        const scale = 500 / dvpTotal;
+        Q.dvp_left = Math.floor(Q.dvp_left * scale);
+        Q.dvp_right = Math.max(0, 500 - Q.dvp_left);
     }
 }
 
