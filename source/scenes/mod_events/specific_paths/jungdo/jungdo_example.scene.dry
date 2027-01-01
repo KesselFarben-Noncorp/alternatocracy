@@ -8,7 +8,7 @@ max-visits: 1
 
 = Young German Order at a Crossroads
 
-<figure style="float: none; display: block; width: 100%; box-sizing: border-box; margin: 0 0 1em 0; padding: 6px; background: #fff; border: 1px solid #c9c3b8; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);">
+<figure class="face-figure" style="float: none; width: 100%; max-width: none; margin: 0 0 1em 0; padding: 0; background: none;">
   <img
     src="img/jungdo_congress.jpg"
     alt=""
