@@ -39,7 +39,7 @@ if (Q.aspd_natbol) {
     Q.jungdo_direction = 3; // Forms own political party
 }
 !}
-go-to: aspd_jungdo if jungdo_direction; dvp_jungdo if jungdo_direction; jungdo if jungdo_direction >= 
+go-to: aspd_jungdo if jungdo_direction = 1; dvp_jungdo if jungdo_direction = 2; jungdo if jungdo_direction >= 3
 
 @aspd_jungdo
 
