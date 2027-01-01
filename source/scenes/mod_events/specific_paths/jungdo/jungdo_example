@@ -1,0 +1,32 @@
+Title: The Order at a Crossroads
+subtitle: Where shall the Young Germans head?
+tags: event
+view-if: year == 1929 and month == 2 and weeks >= 2
+new-page: true
+priority: -1
+max-visits: 1
+
+= Young German Order at a Crossroads
+
+The Young German Order, a moderate national-liberal paramilitary organization led by the capable Grandmaster Artur Mahraun—a veteran of the Great War and participant in the early Weimar turmoil—is facing the question of its future direction in the wake of the recent May elections, which dealt a considerable defeat to the bourgeois right. This has urged the Order to finally break out of its passive existence and decide its path once and for all.
+
+Since the summer, the perspective for the Jungdo has completely changed. As the traditional bourgeois center parties begin to crumble, Artur Mahraun has concluded that the Order’s most urgent task is to gather the "state-preserving forces" (staatserhaltende Kräfte)—especially the middle class, civil servants, former officers, and nationally minded workers—into a new "Auffangstellung" (fallback position). In September, the Jungdo officially initiated the "People's National Awakening" (volksnationaler Aufbruch) and the formation of a "new front" (neue Front) grounded in the Jungdeutsches Manifest.
+
+Now, on January 25th of this year, the Jungdo's executive council (Hochkapitel) has issued the "Richtlinien zur Vorbereitung einer volksnationalen Aktion" (Guidelines for Preparing a People's National Action)...
+
+- @direction: ...
+
+@direction
+on-arrival: {! 
+
+Q.jungdo_direction = 0;
+
+if (Q.aspd_natbol) {
+    Q.jungdo_direction = 1; // Joins ASPD's initiative
+} else if (Q.stresemann_reform == 1) {
+    Q.jungdo_direction = 2; // Joins Front 1929 / Stresemann
+} else {
+    Q.jungdo_direction = 3; // Forms own political party
+}
+!}
+go-to: 
